@@ -120,6 +120,23 @@ Decoded Message。现有可访问来源未给出这些条目的逐条位置。
 每条必收都有地图、合集/子关卡指引或逐条攻略来源；
 `check_guides.py` 的期望计数需随批次显式更新，不允许静默漂移。
 
+### DLC 待补工作清单
+
+| 条目 | ID | 来源现状 |
+| --- | --- | --- |
+| Cypher Wheel Position 1 | `0xBA280E1C` | Fandom / Virtual Lara 只有物品描述，无取得位置 |
+| Cypher Wheel Position 2 | `0xCDC2FAF3` | 同上 |
+| Cypher Wheel Position 3 | `0x01F16D6E` | 同上 |
+| Hidden Clue | `0x696CD437` | Virtual Lara 写“与 Sayri 的尸体一同下葬”，无可执行位置 |
+| Source of the Food | `0x5B10D527` | 只有物品描述，无取得位置 |
+| Trial Reward | `0xA687997B` | 只有物品描述，无取得位置 |
+| Decoded Message | `0xB869D6C6` | 只有物品描述，无取得位置 |
+
+`py -3 data/catalog/check_guides.py --dlc-worklist` 可直接打印上述 ID、合集与区域。
+已排查但不可用的来源：GameFAQs Collectible Maps 与 TrueAchievements（Cloudflare 拦截，
+Wayback 无副本）、YouTube 字幕与 Invidious/Piped 镜像（不可达）。后续需要可访问的
+图文/视频攻略，或人工核对后再写入；在此之前不生成推断记录。
+
 ## 验收（最强的一条）
 
 ```powershell
