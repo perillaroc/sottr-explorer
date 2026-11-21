@@ -12,6 +12,7 @@
 
 import raw from "../../../../data/catalog/collectibles_catalog.json";
 import { localizedName, tFormatPair } from "../app/i18n";
+import { categoryLabel } from "../app/labels";
 
 export interface AtlasPosition {
   x: number;
@@ -241,8 +242,42 @@ function unitOf(atlas: Atlas, unit: number | null): PlanUnit | undefined {
   };
 }
 
-export function displayNameOfItem(item: AtlasItem, id: string): string {
-  return localizedName(item.name_zh, item.name_en ?? item.name, id);
+/** 追加名称片段：重复或已被包含时跳过；更具体的新片段会替换旧片段。 */
+function pushNamePart(parts: string[], value: string | null | undefined): void {
+  const text = value?.trim();
+  if (!text || parts.some((part) => part.includes(text))) {
+    return;
+  }
+  for (let index = parts.length - 1; index >= 0; index -= 1) {
+    if (text.includes(parts[index])) {
+      parts.splice(index, 1);
+    }
+  }
+  parts.push(text);
+}
+
+/** 非故事条目回退名：类别 · 区域 · 子关卡 · 同组序号；重复部分去重。 */
+function fallbackName(
+  categoryId: string,
+  regionName: string,
+  unit: PlanUnit | undefined,
+  ordinal: number,
+  id: string,
+): string {
+  const parts: string[] = [];
+  pushNamePart(parts, categoryLabel(categoryId, null));
+  pushNamePart(parts, regionName);
+  if (unit) {
+    const unitName = localizedName(unit.display_zh, unit.display_en, unit.zone ?? "");
+    for (const segment of unitName.split(" · ")) {
+      pushNamePart(parts, segment);
+    }
+  }
+  if (parts.length === 0) {
+    return id;
+  }
+  parts.push(String(ordinal));
+  return parts.join(" · ");
 }
 
 function locationHint(
@@ -251,10 +286,13 @@ function locationHint(
   position: AtlasPosition | undefined,
   othersUncollected: number | undefined,
 ): string {
-  const parts = [regionName];
-  const unitName = unit ? localizedName(unit.display_zh, unit.display_en, unit.zone ?? "") : null;
-  if (unitName && !parts.includes(unitName)) {
-    parts.push(unitName);
+  const parts: string[] = [];
+  pushNamePart(parts, regionName);
+  if (unit) {
+    const unitName = localizedName(unit.display_zh, unit.display_en, unit.zone ?? "");
+    for (const segment of unitName.split(" · ")) {
+      pushNamePart(parts, segment);
+    }
   }
   let text = parts.join(" · ");
   if (position) {
@@ -394,6 +432,7 @@ export function buildPlan(atlas: Atlas, observedIds: Iterable<string>): Collecti
       bucket.items.sort(compareItems);
       const items: PlanItem[] = [];
       let collected = 0;
+      const fallbackCounts = new Map<number, number>();
       for (const [id, item] of bucket.items) {
         const isCollected = observed.has(id);
         if (isCollected) {
@@ -401,6 +440,14 @@ export function buildPlan(atlas: Atlas, observedIds: Iterable<string>): Collecti
         }
         const status: ItemStatus = isCollected ? "collected" : "not_collected";
         const unit = unitOf(atlas, item.unit);
+        const officialName = localizedName(item.name_zh, item.name_en, "");
+        let displayName = officialName;
+        if (!displayName) {
+          const key = item.unit ?? 0;
+          const ordinal = (fallbackCounts.get(key) ?? 0) + 1;
+          fallbackCounts.set(key, ordinal);
+          displayName = fallbackName(bucket.category, regionName, unit, ordinal, id);
+        }
         const total = item.unit ? (unitRemaining.get(`${slug}:${item.unit}`) ?? undefined) : undefined;
         const othersUncollected =
           total === undefined
@@ -421,7 +468,7 @@ export function buildPlan(atlas: Atlas, observedIds: Iterable<string>): Collecti
                 : "item_note";
         items.push({
           id,
-          display_name: displayNameOfItem(item, id),
+          display_name: displayName,
           name_en: item.name_en ?? undefined,
           name_zh: item.name_zh ?? undefined,
           name_source: item.name_source ?? undefined,

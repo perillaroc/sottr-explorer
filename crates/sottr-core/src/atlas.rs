@@ -198,18 +198,72 @@ fn unit_plan(catalog: &Catalog, unit: u32) -> Option<UnitPlan> {
     })
 }
 
-/// 展示名：游戏中文名 → 游戏英文名 → 内部候选名 → 短 ID。
-fn display_name(item: &CatalogItem, id: &str) -> String {
-    if let Some(name) = item.name_zh.as_deref().filter(|value| !value.is_empty()) {
-        return name.to_string();
+/// 类别短名（与前端 `category.*` 文案一致；用于没有官方名称的非故事条目）。
+fn category_short_name(category_id: &str) -> &str {
+    match category_id {
+        "archivist_maps" => "档案图",
+        "artifacts" => "故事收藏",
+        "challenge_tombs" => "挑战古墓",
+        "croft_manor_extra" => "克劳馥庄园",
+        "crypt_entrances" => "墓穴入口",
+        "crypt_treasures" => "墓穴宝藏",
+        "explorer_backpacks" => "探险者背包",
+        "gym_training" => "训练场",
+        "monoliths" => "石碑",
+        "rare_resource_caches" => "稀有资源贮藏点",
+        "strongboxes" => "保险箱",
+        "survival_caches" => "生存贮藏点",
+        "test_items" => "测试项",
+        _ => category_id,
     }
-    if let Some(name) = item.name_en.as_deref().filter(|value| !value.is_empty()) {
-        return name.to_string();
+}
+
+/// 官方名称：游戏中文名 → 游戏英文名；两者都没有时为 None。
+fn official_name(item: &CatalogItem) -> Option<String> {
+    item.name_zh
+        .as_deref()
+        .filter(|value| !value.is_empty())
+        .or_else(|| item.name_en.as_deref().filter(|value| !value.is_empty()))
+        .map(str::to_string)
+}
+
+/// 追加回退名片段：重复或已被包含时跳过；更具体的新片段会替换旧片段。
+fn push_name_part(parts: &mut Vec<String>, value: &str) {
+    if value.is_empty() || parts.iter().any(|part| part.contains(value)) {
+        return;
     }
-    if let Some(name) = item.name.as_deref().filter(|value| !value.is_empty()) {
-        return name.to_string();
+    parts.retain(|part| !value.contains(part.as_str()));
+    parts.push(value.to_string());
+}
+
+/// 非故事条目回退名：类别 · 区域 · 子关卡 · 同组序号；重复部分去重。
+fn fallback_name(
+    category_id: &str,
+    region_name: &str,
+    unit: Option<&UnitPlan>,
+    ordinal: usize,
+    id: &str,
+) -> String {
+    let mut parts: Vec<String> = Vec::new();
+    push_name_part(&mut parts, category_short_name(category_id));
+    push_name_part(&mut parts, region_name);
+    if let Some(unit) = unit {
+        let unit_name = unit
+            .display_zh
+            .as_deref()
+            .or(unit.display_en.as_deref())
+            .or(unit.zone.as_deref());
+        if let Some(name) = unit_name.filter(|value| !value.is_empty()) {
+            for segment in name.split(" · ") {
+                push_name_part(&mut parts, segment);
+            }
+        }
     }
-    id.to_string()
+    if parts.is_empty() {
+        return id.to_string();
+    }
+    parts.push(ordinal.to_string());
+    parts.join(" · ")
 }
 
 /// 位置线索文案：区域 · 子关卡 · 相对位置（未校准）· 同子关卡其他未收集数。
@@ -219,18 +273,18 @@ fn location_hint(
     position: Option<&CatalogPosition>,
     others_uncollected: Option<usize>,
 ) -> String {
-    let mut parts = vec![region_name.to_string()];
-    let unit_name = unit.and_then(|entry| {
-        entry
+    let mut parts: Vec<String> = Vec::new();
+    push_name_part(&mut parts, region_name);
+    if let Some(unit) = unit {
+        let unit_name = unit
             .display_zh
-            .clone()
-            .or_else(|| entry.display_en.clone())
-            .or_else(|| entry.zone.clone())
-    });
-    if let Some(name) = unit_name
-        && !parts.iter().any(|part| part == &name)
-    {
-        parts.push(name);
+            .as_deref()
+            .or(unit.display_en.as_deref())
+            .or(unit.zone.as_deref())
+            .unwrap_or_default();
+        for segment in unit_name.split(" · ") {
+            push_name_part(&mut parts, segment);
+        }
     }
     let mut text = parts.join(" · ");
     if let Some(position) = position {
@@ -378,6 +432,7 @@ pub fn plan(catalog: &Catalog, observed: &BTreeSet<String>) -> CollectionPlan {
 
             let mut items = Vec::new();
             let mut collected = 0usize;
+            let mut fallback_counts: BTreeMap<u32, usize> = BTreeMap::new();
             for (id, item) in bucket {
                 let status = if normalized.contains(id) {
                     collected += 1;
@@ -386,6 +441,16 @@ pub fn plan(catalog: &Catalog, observed: &BTreeSet<String>) -> CollectionPlan {
                     ItemStatus::NotCollected
                 };
                 let unit = item.unit.and_then(|value| unit_plan(catalog, value));
+                let display_name = match official_name(item) {
+                    Some(name) => name,
+                    None => {
+                        let counter = fallback_counts
+                            .entry(item.unit.unwrap_or(0))
+                            .or_insert(0);
+                        *counter += 1;
+                        fallback_name(&category_id, &region_name, unit.as_ref(), *counter, id)
+                    }
+                };
                 let others_uncollected = item
                     .unit
                     .filter(|value| *value != 0)
@@ -412,7 +477,7 @@ pub fn plan(catalog: &Catalog, observed: &BTreeSet<String>) -> CollectionPlan {
                 };
                 items.push(ItemPlan {
                     id: id.clone(),
-                    display_name: display_name(item, id),
+                    display_name,
                     name_en: item.name_en.clone(),
                     name_zh: item.name_zh.clone(),
                     name_source: item.name_source.clone(),

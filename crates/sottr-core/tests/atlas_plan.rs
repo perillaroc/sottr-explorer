@@ -283,6 +283,36 @@ fn observed_not_in_catalog_is_listed_separately() {
 }
 
 #[test]
+fn nonstory_items_use_location_fallback_names() {
+    let catalog = load();
+    let result = plan(&catalog, &observed(&[]));
+    let all_items: Vec<_> = result
+        .regions
+        .iter()
+        .flat_map(|region| region.groups.iter())
+        .flat_map(|group| group.items.iter())
+        .collect();
+
+    let survival = all_items
+        .iter()
+        .find(|item| item.id == "0x0F28B6EC")
+        .expect("生存贮藏点条目");
+    assert!(survival.display_name.contains("生存贮藏点"));
+    assert!(survival.display_name.contains("圣胡安"));
+    assert!(!survival.display_name.contains("CollectibleType"));
+    assert_eq!(
+        survival.internal_name.as_deref(),
+        Some("CollectibleTypeSurvivalCache_SpanishMission_03")
+    );
+
+    let story = all_items
+        .iter()
+        .find(|item| item.id == "0xF97006F6")
+        .expect("故事条目");
+    assert_eq!(story.display_name, "隐秘之城的谜团");
+}
+
+#[test]
 fn plan_is_deterministic() {
     let catalog = load();
     let ids = observed(&["0xF97006F6", "0x0F28B6EC"]);

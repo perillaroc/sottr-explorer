@@ -51,6 +51,15 @@ describe("atlas plan parity with CLI", () => {
     expect(sample?.region.slug).toBe("_special");
   });
 
+  it("non-story items use location fallback names", () => {
+    const plan = buildPlan(productionAtlas, []);
+    const survival = findPlanItem(plan, "0x0F28B6EC");
+    expect(survival?.item.display_name).toContain("生存贮藏点");
+    expect(survival?.item.display_name).toContain("圣胡安");
+    expect(survival?.item.display_name).not.toContain("CollectibleType");
+    expect(survival?.item.internal_name).toBe("CollectibleTypeSurvivalCache_SpanishMission_03");
+  });
+
   it("marks settled items as collected and lists unknown ids separately", () => {
     const plan = buildPlan(productionAtlas, ["0xF97006F6", "0xdeadbeef", "0x1234"]);
     expect(findPlanItem(plan, "0xF97006F6")?.item.status).toBe("collected");

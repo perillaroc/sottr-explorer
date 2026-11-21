@@ -54,7 +54,7 @@ describe("区域与收集页", () => {
     expect(wrapper.findAll('[data-testid^="row-"]').length).toBeGreaterThan(0);
   });
 
-  it("搜索匹配内部候选名与 ID；无结果时给出可恢复的空状态", async () => {
+  it("搜索匹配内部候选名与 ID；显示位置式回退名", async () => {
     const store = await collectionStore();
     store.actions.setRegion("mission_of_san_juan");
     const wrapper = mountWithStore(CollectionPage, store);
@@ -63,7 +63,12 @@ describe("区域与收集页", () => {
     await wrapper.vm.$nextTick();
     store.actions.setSearch("SpanishMission_03");
     await wrapper.vm.$nextTick();
-    expect(wrapper.text()).toContain("SpanishMission_03");
+    expect(wrapper.findAll('[data-testid^="row-"]').length).toBeGreaterThan(0);
+    expect(wrapper.text()).toContain("生存贮藏点");
+
+    store.actions.setSearch("0x0F28B6EC");
+    await wrapper.vm.$nextTick();
+    expect(wrapper.findAll('[data-testid^="row-"]').length).toBeGreaterThan(0);
 
     store.actions.setSearch("完全不存在的名字");
     await wrapper.vm.$nextTick();

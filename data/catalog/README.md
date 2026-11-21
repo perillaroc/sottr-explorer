@@ -18,6 +18,10 @@
 | `regions` | 26 个游戏区域 + 特殊区域；每条带 `slug` / `name_en` / `name_zh` / `item_count` / `binding`（签名匹配证据）与挑战古墓、营地、挑战、任务目标列表（`missions` 语义未定，不用于缺失） |
 | `items` | 每条：内部候选名 `name`、游戏中英名 `name_en`/`name_zh`、类别、子类别、`region_hash`/`region_slug`、`unit`、`position`（关卡内相对位置，**未校准**）、`is_dlc`、必收标记、`acquisition_note`（中文注记）、`acquisition_note_en`（英文注记）、`acquisition_note_scope`（`item` / `collection` / `unit`）、`acquisition_note_source`（`curated` / `game_data`）；共用 ID 见 `shared_id`/`shared_names` |
 
+名称口径：故事条目使用游戏官方名；非故事条目没有官方名称，计划与界面使用
+“类别 · 区域 · 子关卡 · 序号”的位置式回退名，内部候选名只保留在 `internal_name`
+字段与详情/诊断中。
+
 ## 可选类别与 DLC
 
 **可选类别与 DLC 仅展示。** 它们都不进入必收 352，也不参与个人完成度。
