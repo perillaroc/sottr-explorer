@@ -91,6 +91,9 @@ jobs:
       - name: Catalog guide link coverage
         run: python data/catalog/check_guides.py
 
+      - name: Optional reference evidence
+        run: python data/catalog/optional_references.py check
+
   docs:
     name: Docs
     runs-on: ubuntu-latest

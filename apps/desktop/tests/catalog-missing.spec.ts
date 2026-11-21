@@ -23,6 +23,7 @@ import {
   optionalReferenceStatus,
   optionalReferenceTotal,
 } from "../src/data/optional-references";
+import optionalEvidence from "../../../data/catalog/optional_reference_evidence.json";
 
 describe("computeMissing（与 Rust 核心一致）", () => {
   it("对黄金夹具输出与 CLI missing 完全一致", () => {
@@ -107,6 +108,13 @@ describe("computeMissing（与 Rust 核心一致）", () => {
 
     expect(optionalReferenceStatus("gym_training")).toBe("not_applicable");
     expect(DLC_REFERENCE.verifiedTotal).toBe(productionCatalog.totals.dlc);
+  });
+
+  it("参考证据与界面参考总数一致", () => {
+    for (const [id, entry] of Object.entries(optionalEvidence.categories)) {
+      expect(optionalReferenceTotal(id)).toBe(entry.expected_total);
+    }
+    expect(DLC_REFERENCE.verifiedTotal).toBe(optionalEvidence.dlc.expected_total);
   });
 
   it("P2-5 口径：_special 57 条与挑战古墓 12 名 / 8 ID", () => {

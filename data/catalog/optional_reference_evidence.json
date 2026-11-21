@@ -1,0 +1,218 @@
+{
+  "catalog_version": "2.1.0",
+  "categories": {
+    "archivist_maps": {
+      "expected_total": 19,
+      "ids": [
+        "0x0651897A",
+        "0x09ACC02A",
+        "0x0E60673E",
+        "0x0E60673F",
+        "0x298EFC78",
+        "0x298EFC7A",
+        "0x5A61ACA5",
+        "0x689D1BC3",
+        "0xC31478F2",
+        "0xC31478F3",
+        "0xC31478F5",
+        "0xD1C49E0C",
+        "0xD1C49E0D",
+        "0xD1C49E0E",
+        "0xD1C49E10",
+        "0xD1C49E12",
+        "0xDA3C8C8E",
+        "0xDA3C8C8F",
+        "0xDA3C8C91"
+      ],
+      "observed_in": [
+        "stella-100-percent-medium",
+        "stella-ngplus-deadly-obsession-100pct-all-dlc"
+      ]
+    },
+    "crypt_entrances": {
+      "expected_total": 9,
+      "ids": [
+        "0x5D1EDC8F",
+        "0x606EF1AF",
+        "0x64732AC8",
+        "0x77B5868E",
+        "0x9A708439",
+        "0x9BFEBBFF",
+        "0xB9211E1D",
+        "0xBEF0D8BD",
+        "0xD6C5375B"
+      ],
+      "observed_in": [
+        "stella-100-percent-medium",
+        "stella-ngplus-deadly-obsession-100pct-all-dlc"
+      ]
+    },
+    "explorer_backpacks": {
+      "expected_total": 15,
+      "ids": [
+        "0x27A828BA",
+        "0x27A828BB",
+        "0x4816C0A1",
+        "0x4816C0A2",
+        "0x4816C0A3",
+        "0x4816C0A4",
+        "0x510A6E81",
+        "0x5B5C79A1",
+        "0x5B5C79A2",
+        "0x6893C3B1",
+        "0x8374143B",
+        "0x9BADF674",
+        "0xEEDDEEF0",
+        "0xEEDDEEF2",
+        "0xEEDDEEF7"
+      ],
+      "observed_in": [
+        "stella-100-percent-medium",
+        "stella-ngplus-deadly-obsession-100pct-all-dlc"
+      ]
+    }
+  },
+  "dlc": {
+    "collections": {
+      "DLC01_COLLECT_STORY": {
+        "expected_total": 12,
+        "ids": [
+          "0x04F85CB9",
+          "0x116D04CB",
+          "0x119E2BC2",
+          "0x4A58B0D6",
+          "0x56FC59E0",
+          "0x7DEC396C",
+          "0x82A9C782",
+          "0x92C8057E",
+          "0x93436A24",
+          "0xAACA9591",
+          "0xABC9E455",
+          "0xDAB1DD87"
+        ]
+      },
+      "DLC02_COLLECT_STORY": {
+        "expected_total": 8,
+        "ids": [
+          "0x07DCD3FE",
+          "0x227327D9",
+          "0x32F3A092",
+          "0x64B06DC0",
+          "0x7666F866",
+          "0x7828DF72",
+          "0xBD6B77BF",
+          "0xE4E77A90"
+        ]
+      },
+      "DLC03_COLLECT_STORY": {
+        "expected_total": 3,
+        "ids": [
+          "0xA0040AA7",
+          "0xA8615E3E",
+          "0xAB453584"
+        ]
+      },
+      "DLC04_COLLECT_STORY": {
+        "expected_total": 8,
+        "ids": [
+          "0x01F16D6E",
+          "0x5B10D527",
+          "0x696CD437",
+          "0xA687997B",
+          "0xA9066A63",
+          "0xBA280E1C",
+          "0xCDC2FAF3",
+          "0xD2024132"
+        ]
+      },
+      "DLC05_COLLECT_STORY": {
+        "expected_total": 4,
+        "ids": [
+          "0x5332F9D0",
+          "0x82770BFB",
+          "0xB869D6C6",
+          "0xF60968A7"
+        ]
+      },
+      "DLC06_COLLECT_STORY": {
+        "expected_total": 4,
+        "ids": [
+          "0x153C563F",
+          "0x1CD89B7B",
+          "0x21F30738",
+          "0xCC7B3FA7"
+        ]
+      },
+      "DLC07_COLLECT_STORY": {
+        "expected_total": 3,
+        "ids": [
+          "0x053CAD08",
+          "0x83DE3E3A",
+          "0xA6C0BB36"
+        ]
+      }
+    },
+    "expected_total": 42,
+    "ids": [
+      "0x01F16D6E",
+      "0x04F85CB9",
+      "0x053CAD08",
+      "0x07DCD3FE",
+      "0x116D04CB",
+      "0x119E2BC2",
+      "0x153C563F",
+      "0x1CD89B7B",
+      "0x21F30738",
+      "0x227327D9",
+      "0x32F3A092",
+      "0x4A58B0D6",
+      "0x5332F9D0",
+      "0x56FC59E0",
+      "0x5B10D527",
+      "0x64B06DC0",
+      "0x696CD437",
+      "0x7666F866",
+      "0x7828DF72",
+      "0x7DEC396C",
+      "0x82770BFB",
+      "0x82A9C782",
+      "0x83DE3E3A",
+      "0x92C8057E",
+      "0x93436A24",
+      "0xA0040AA7",
+      "0xA687997B",
+      "0xA6C0BB36",
+      "0xA8615E3E",
+      "0xA9066A63",
+      "0xAACA9591",
+      "0xAB453584",
+      "0xABC9E455",
+      "0xB869D6C6",
+      "0xBA280E1C",
+      "0xBD6B77BF",
+      "0xCC7B3FA7",
+      "0xCDC2FAF3",
+      "0xD2024132",
+      "0xDAB1DD87",
+      "0xE4E77A90",
+      "0xF60968A7"
+    ],
+    "observed_in": [
+      "stella-ngplus-deadly-obsession-100pct-all-dlc"
+    ]
+  },
+  "evidence_version": "1.0.0",
+  "reference_saves": {
+    "stella-100-percent-medium": {
+      "dlc": "none",
+      "mode": "campaign",
+      "sha256": "e57947b199677baecb312134aa23b01c6260e42cd8c38ae113ce1d49912cd813"
+    },
+    "stella-ngplus-deadly-obsession-100pct-all-dlc": {
+      "dlc": "all",
+      "mode": "ngplus",
+      "sha256": "6d9b468e51317025bdabb8ffeb91e789d4461547c2edb3786de5326d6c644ba2"
+    }
+  },
+  "schema_version": "1.0.0"
+}

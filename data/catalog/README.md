@@ -41,6 +41,24 @@
 进度条，并明确标「不计入 100%」；不进入必收 352 或全收集结论。
 公开的 DLC 包名未在数据中核实，界面用 `DLC01`–`DLC07` 中性标签。
 
+### 参考证据
+
+`optional_reference_evidence.json` 固定两个 100% 参考存档观察到的完整 ID 集：
+探险者背包 15、档案图 19、墓穴入口 9，以及 NG+ 全 DLC 存档的 42 条 DLC（按 7 个合集）。
+文件同时记录两份存档的 SHA-256，且必须与 `data/metadata/reference_sets.json` 的
+`source_save_hashes` 一致；`optional_references.py check` 校验来源哈希、ID 集、类别归属
+与图鉴计数，CI 只读已提交文件即可运行。
+
+```powershell
+py -3 data/catalog/optional_references.py check        # CI：证据与图鉴一致
+py -3 data/catalog/optional_references.py capture `
+    <medium-analysis.json> <medium-save1.dat> `
+    <ngplus-analysis.json> <ngplus-save1.dat>          # 开发期：从 100% 存档重新生成
+```
+
+`capture` 需要 `sottr-cli analyze` 的输出与仓库外的 100% 参考存档；它验证分析结果为
+`save1.dat`、整体 100% 且物品表完整，再写入证据文件。
+
 ## 生成与校验
 
 ```powershell
@@ -69,6 +87,7 @@ py -3 data/catalog/build_catalog.py <work_dir> --check  # 校验与现有文件�
 
 ```powershell
 py -3 data/catalog/check_guidance.py
+py -3 data/catalog/optional_references.py check
 ```
 
 该检查只读已提交数据，不需要仓库外提取物；目录与 `guidance.json` 不一致、
@@ -86,7 +105,7 @@ py -3 data/catalog/check_guidance.py
 ```powershell
 py -3 data/catalog/check_guides.py              # 结构、来源与覆盖计数
 py -3 data/catalog/check_guides.py --worklist   # 打印仍缺逐条链接的必收条目
-py -3 data/catalog/check_guides.py --worklist --text-only  # 先做无地图的 109 条（已覆盖 2 条，余 107）
+py -3 data/catalog/check_guides.py --worklist --text-only  # 只看无地图的必收条目（当前 0 条待补）
 ```
 
 当前：**352 条** verified item 映射，覆盖全部必收条目（352/352）。

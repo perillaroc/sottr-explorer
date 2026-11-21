@@ -42,21 +42,21 @@ export const OPTIONAL_REFERENCES: Record<string, OptionalReference> = {
     basis: "reference_save",
     verifiedTotal: 15,
     source:
-      "两个 100% 参考存档（reference_sets.json 的 source_save_hashes：e57947b1… / 6d9b468e…）均观察到 15/15",
+      "data/catalog/optional_reference_evidence.json：两个 100% 参考存档（e57947b1… / 6d9b468e…）均观察到 15/15",
   },
   archivist_maps: {
     status: "verified",
     basis: "reference_save",
     verifiedTotal: 19,
     source:
-      "两个 100% 参考存档（reference_sets.json 的 source_save_hashes：e57947b1… / 6d9b468e…）均观察到 19/19",
+      "data/catalog/optional_reference_evidence.json：两个 100% 参考存档（e57947b1… / 6d9b468e…）均观察到 19/19",
   },
   crypt_entrances: {
     status: "verified",
     basis: "reference_save",
     verifiedTotal: 9,
     source:
-      "两个 100% 参考存档（reference_sets.json 的 source_save_hashes：e57947b1… / 6d9b468e…）均观察到 9/9",
+      "data/catalog/optional_reference_evidence.json：两个 100% 参考存档（e57947b1… / 6d9b468e…）均观察到 9/9",
   },
   gym_training: {
     status: "not_applicable",
@@ -77,7 +77,7 @@ export const DLC_REFERENCE = {
   status: "verified",
   verifiedTotal: 42,
   source:
-    "NG+ 全 DLC 100% 参考存档（reference_sets.json 的 source_save_hashes：6d9b468e…）观察到 42/42；7 个合集合计一致",
+    "data/catalog/optional_reference_evidence.json：NG+ 全 DLC 100% 参考存档（6d9b468e…）观察到 42/42；7 个合集合计一致",
 } as const;
 
 /** 未知类别按 `unknown` 处理，避免把目录条目数当成已验证分母。 */

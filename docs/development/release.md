@@ -52,12 +52,13 @@
 4. `py -3 data/metadata/build_metadata.py --check`；
 5. `py -3 data/catalog/check_guidance.py`（必收指引覆盖 352/352）；
 6. `py -3 data/catalog/check_guides.py`（逐条攻略映射结构与覆盖计数）；
-7. `py -3 data/catalog/build_catalog.py <work_dir> --check`（需要仓库外提取物）；
-8. `py -3 apps/desktop/scripts/build_notices.py`，确认 `THIRD_PARTY_NOTICES.md` 与生成的两份
+7. `py -3 data/catalog/optional_references.py check`（可选类别与 DLC 参考证据）；
+8. `py -3 data/catalog/build_catalog.py <work_dir> --check`（需要仓库外提取物）；
+9. `py -3 apps/desktop/scripts/build_notices.py`，确认 `THIRD_PARTY_NOTICES.md` 与生成的两份
    txt 一致；
-9. `cd docs && pnpm docs:build`，确认无死链与一致性错误；
-10. 准备 GitHub Release 的版本说明，确认 `README.md` 的下载链接；
-11. 打并推送 `v*` tag，由 GitHub Actions 构建并创建 Release（产物含 `.zip` 与 `.zip.sha256`）；
+10. `cd docs && pnpm docs:build`，确认无死链与一致性错误；
+11. 准备 GitHub Release 的版本说明，确认 `README.md` 的下载链接；
+12. 打并推送 `v*` tag，由 GitHub Actions 构建并创建 Release（产物含 `.zip` 与 `.zip.sha256`）；
    文档站由 Netlify 从 `main` 构建。
 
 ## 不随包分发
