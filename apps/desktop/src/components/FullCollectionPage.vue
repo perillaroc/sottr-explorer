@@ -83,6 +83,10 @@ const unresolved = computed<CategoryMissing[]>(
   () => missing.value?.categories.filter((category) => category.required_for_100 === null) ?? [],
 );
 
+function optionalTotal(category: CategoryMissing): number {
+  return optionalReferenceTotal(category.id) ?? category.total;
+}
+
 /** DLC 故事条目按 7 个包分组；仅展示，不进入必收 352。 */
 const dlcGroups = computed<DlcCollectionProgress[]>(() => {
   const report = store.report.value;
@@ -321,24 +325,43 @@ function guidanceLabel(id: string): string {
           <li
             v-for="category in optional"
             :key="category.id"
-            class="ui-panel flex flex-wrap items-center gap-2 px-3 py-2.5 text-[13px]"
+            class="ui-panel px-3 py-2.5 text-[13px]"
             :data-testid="`category-${category.id}`"
           >
-            <span class="cat-dot" :class="categoryDotClass(category.id)" aria-hidden="true"></span>
-            <span class="text-ink">{{ categoryName(category.id, category.name) }}</span>
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="cat-dot" :class="categoryDotClass(category.id)" aria-hidden="true"></span>
+              <span class="text-ink">{{ categoryName(category.id, category.name) }}</span>
+              <template v-if="optionalReferenceStatus(category.id) === 'verified'">
+                <span class="text-xs tabular-nums text-muted">{{ category.observed }}/{{ optionalTotal(category) }}</span>
+                <span class="text-xs text-muted">· {{ optionalReferenceBasis(category.id) === "region_counter" ? t("fullCollectionPage.matched-to-region-counters") : t("fullCollectionPage.matched-to-100-reference-saves") }}</span>
+              </template>
+              <span
+                v-else-if="optionalReferenceStatus(category.id) === 'unknown'"
+                class="text-xs tabular-nums text-muted"
+              >
+                {{ tFormat("fullCollectionPage.observed-reference-count-unknown",  { n: category.observed }) }}
+              </span>
+              <span v-else class="text-xs tabular-nums text-muted">
+                {{ tFormat("fullCollectionPage.display-only-items-not-counted",  { n: category.observed }) }}
+              </span>
+            </div>
             <template v-if="optionalReferenceStatus(category.id) === 'verified'">
-              <span class="text-xs tabular-nums text-muted">{{ category.observed }}/{{ optionalReferenceTotal(category.id) ?? category.total }}</span>
-              <span class="text-xs text-muted">· {{ optionalReferenceBasis(category.id) === "region_counter" ? t("fullCollectionPage.matched-to-region-counters") : t("fullCollectionPage.matched-to-100-reference-saves") }}</span>
+              <UiProgressBar
+                class="mt-1.5"
+                :value="category.observed"
+                :total="optionalTotal(category)"
+                :label="tFormat('fullCollectionPage.optional-category-progress', { label: categoryName(category.id, category.name) })"
+                :test-id="`optional-progress-${category.id}`"
+              />
+              <details class="mt-1.5 text-xs text-muted" :data-testid="`optional-evidence-${category.id}`">
+                <summary class="cursor-pointer select-none">{{ t("fullCollectionPage.reference-evidence") }}</summary>
+                <p class="mt-1">
+                  {{ optionalReferenceBasis(category.id) === "region_counter"
+                    ? tFormat("fullCollectionPage.evidence-region-counter", { total: optionalTotal(category) })
+                    : tFormat("fullCollectionPage.evidence-reference-save", { total: optionalTotal(category) }) }}
+                </p>
+              </details>
             </template>
-            <span
-              v-else-if="optionalReferenceStatus(category.id) === 'unknown'"
-              class="text-xs tabular-nums text-muted"
-            >
-              {{ tFormat("fullCollectionPage.observed-reference-count-unknown",  { n: category.observed }) }}
-            </span>
-            <span v-else class="text-xs tabular-nums text-muted">
-              {{ tFormat("fullCollectionPage.display-only-items-not-counted",  { n: category.observed }) }}
-            </span>
           </li>
         </ul>
 
@@ -350,6 +373,12 @@ function guidanceLabel(id: string): string {
         <p class="mb-2 text-xs text-muted" data-testid="dlc-reference-verified">
           {{ tFormat("fullCollectionPage.dlc-total-verified-by-reference", { total: DLC_REFERENCE.verifiedTotal }) }}
         </p>
+        <details class="mb-2 text-xs text-muted" data-testid="dlc-reference-evidence">
+          <summary class="cursor-pointer select-none">{{ t("fullCollectionPage.reference-evidence") }}</summary>
+          <p class="mt-1">
+            {{ tFormat("fullCollectionPage.dlc-evidence-reference-save", { total: DLC_REFERENCE.verifiedTotal }) }}
+          </p>
+        </details>
         <ul class="space-y-1.5" data-testid="dlc-groups">
           <li
             v-for="group in dlcGroups"

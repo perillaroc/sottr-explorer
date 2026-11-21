@@ -43,19 +43,37 @@ describe("FullCollectionPage", () => {
     expect(backpacks.text()).toContain("100% 参考存档已验证");
     expect(backpacks.text()).not.toContain("参考数未知");
     expect(wrapper.find('[data-testid="missing-toggle-explorer_backpacks"]').exists()).toBe(false);
+    expect(
+      wrapper.get('[data-testid="optional-progress-explorer_backpacks"]').attributes("aria-valuetext"),
+    ).toMatch(/\/ 15$/);
+    expect(wrapper.get('[data-testid="optional-evidence-explorer_backpacks"]').text()).toContain(
+      "100% 参考存档",
+    );
 
     const archivistMaps = wrapper.find('[data-testid="category-archivist_maps"]');
     expect(archivistMaps.text()).toContain("/19");
     expect(archivistMaps.text()).toContain("100% 参考存档已验证");
+    expect(
+      wrapper.get('[data-testid="optional-progress-archivist_maps"]').attributes("aria-valuetext"),
+    ).toMatch(/\/ 19$/);
     const cryptEntrances = wrapper.find('[data-testid="category-crypt_entrances"]');
     expect(cryptEntrances.text()).toContain("/9");
     expect(cryptEntrances.text()).toContain("100% 参考存档已验证");
+    expect(
+      wrapper.get('[data-testid="optional-progress-crypt_entrances"]').attributes("aria-valuetext"),
+    ).toMatch(/\/ 9$/);
 
     // 保险箱有区域计数器对账，可以显示分母。
     const strongboxes = wrapper.find('[data-testid="category-strongboxes"]');
     expect(strongboxes.exists()).toBe(true);
     expect(strongboxes.text()).toContain("/8");
     expect(strongboxes.text()).toContain("区域计数器已对账");
+    expect(
+      wrapper.get('[data-testid="optional-progress-strongboxes"]').attributes("aria-valuetext"),
+    ).toMatch(/\/ 8$/);
+    expect(wrapper.get('[data-testid="optional-evidence-strongboxes"]').text()).toContain(
+      "区域计数器",
+    );
 
     // 训练场等非收集品只展示，不计入必收。
     const gym = wrapper.find('[data-testid="category-gym_training"]');
@@ -66,6 +84,7 @@ describe("FullCollectionPage", () => {
     expect(text).toContain("DLC 故事条目（不计入 100%）");
     expect(text).toContain("/42");
     expect(wrapper.get('[data-testid="dlc-reference-verified"]').text()).toContain("DLC 总数 42");
+    expect(wrapper.get('[data-testid="dlc-reference-evidence"]').text()).toContain("7 个合集");
     expect(wrapper.findAll('[data-testid^="dlc-group-"]')).toHaveLength(7);
     expect(wrapper.find('[data-testid="dlc-group-DLC01"]').exists()).toBe(true);
 
