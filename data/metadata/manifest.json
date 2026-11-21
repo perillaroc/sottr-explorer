@@ -20,24 +20,24 @@
     },
     {
       "file": "data/catalog/guides.json",
-      "sha256": "b84ede204c23d69227b677c969ccbd39f147fc325da88f64bdc0a9c3bd8e5615"
+      "sha256": "f8c5dfee7c4b3726c06fe9820a59a2c6af51ad059d08939992fb836715b43096"
     }
   ],
   "files": [
     {
       "file_id": "collectibles.json",
-      "sha256": "b80ad339249a6cff00a2a3f094d8ce1a1fdc92776bcc5171b62b5e544dde6733",
-      "bytes": 725685
+      "sha256": "b98fa26d5dd41f4eac03eb3f3bb1b12de03e21b88abd1dbb3b85c00ec6ee966c",
+      "bytes": 736294
     },
     {
       "file_id": "region_counters.json",
-      "sha256": "2f8374c353a917e511bbf98a90bcf360a0fa8caa9c1b3a78ab3d944f36f600e6",
-      "bytes": 40458
+      "sha256": "6a1f1964495142864da1f88e7d3faf246ce60fdecfa567dd1ed5ddc10dbbcbe0",
+      "bytes": 43626
     },
     {
       "file_id": "reference_sets.json",
-      "sha256": "7e2ddcfe24fede17f3cd85561cca177822bc1bbf6e445ffbc90e3c09956d0cf3",
-      "bytes": 65255
+      "sha256": "5fe3341cf7d539d18ad9c6a84472614a8d6de2cef0cbad142cebfcaccb522aa2",
+      "bytes": 68423
     }
   ]
 }

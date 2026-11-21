@@ -25,11 +25,11 @@ GUIDES_PATH = HERE / "guides.json"
 
 # Deliberate coverage gate: update these numbers only when a new batch is committed.
 EXPECTED = {
-    "items": 372,
-    "refs": 372,
-    "verified_item": 372,
+    "items": 387,
+    "refs": 387,
+    "verified_item": 387,
     "required_with_refs": 352,
-    "dlc_with_refs": 20,
+    "dlc_with_refs": 35,
     "dlc_total": 42,
 }
 

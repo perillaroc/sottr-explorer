@@ -1143,6 +1143,72 @@
       "review": "2026-11-21 核对 8 条 DLC 条目名与对应段落；不复制正文",
       "medium": "text",
       "role": "guide"
+    },
+    "src:neoseeker-nightmare": {
+      "url": "https://www.neoseeker.com/shadow-of-the-tomb-raider/DLC/The_Nightmare",
+      "fixed_revision": null,
+      "accessed": "2026-11-21",
+      "license": "站点保留权利；仅链接与事实引用",
+      "redistributable": "pending",
+      "method": "The Nightmare DLC 逐段攻略，含 2 壁画 / 1 文献的位置",
+      "review": "2026-11-21 通过 Wayback 归档核对 3 条条目名与段落；不复制正文",
+      "medium": "text",
+      "role": "guide"
+    },
+    "src:neoseeker-price-of-survival": {
+      "url": "https://www.neoseeker.com/shadow-of-the-tomb-raider/DLC/The_Price_of_Survival",
+      "fixed_revision": null,
+      "accessed": "2026-11-21",
+      "license": "站点保留权利；仅链接与事实引用",
+      "redistributable": "pending",
+      "method": "The Price of Survival DLC 逐段攻略，含 2 条文献的位置",
+      "review": "2026-11-21 通过 Wayback 归档核对 2 条条目名与段落；不复制正文",
+      "medium": "text",
+      "role": "guide"
+    },
+    "src:neoseeker-serpents-heart": {
+      "url": "https://www.neoseeker.com/shadow-of-the-tomb-raider/DLC/The_Serpents_Heart",
+      "fixed_revision": null,
+      "accessed": "2026-11-21",
+      "license": "站点保留权利；仅链接与事实引用",
+      "redistributable": "pending",
+      "method": "The Serpent's Heart DLC 逐段攻略，含 2 幅壁画的位置",
+      "review": "2026-11-21 通过 Wayback 归档核对 2 条条目名与段落；不复制正文",
+      "medium": "text",
+      "role": "guide"
+    },
+    "src:neoseeker-grand-caiman": {
+      "url": "https://www.neoseeker.com/shadow-of-the-tomb-raider/DLC/The_Grand_Caiman",
+      "fixed_revision": null,
+      "accessed": "2026-11-21",
+      "license": "站点保留权利；仅链接与事实引用",
+      "redistributable": "pending",
+      "method": "The Grand Caiman DLC 逐段攻略，含 2 文献 / 1 壁画 / 1 遗物的位置",
+      "review": "2026-11-21 通过 Wayback 归档核对 4 条条目名与段落；不复制正文",
+      "medium": "text",
+      "role": "guide"
+    },
+    "src:neoseeker-path-home": {
+      "url": "https://www.neoseeker.com/shadow-of-the-tomb-raider/DLC/The_Path_Home",
+      "fixed_revision": null,
+      "accessed": "2026-11-21",
+      "license": "站点保留权利；仅链接与事实引用",
+      "redistributable": "pending",
+      "method": "The Path Home DLC 逐段攻略，含 1 文献 / 1 壁画的位置",
+      "review": "2026-11-21 通过 Wayback 归档核对 2 条条目名与段落；不复制正文",
+      "medium": "text",
+      "role": "guide"
+    },
+    "src:fextralife-serpents-heart": {
+      "url": "https://fextralife.com/shadow-of-the-tomb-raider-the-serpents-heart-dlc-guide/",
+      "fixed_revision": null,
+      "accessed": "2026-11-21",
+      "license": "站点保留权利；仅链接与事实引用",
+      "redistributable": "pending",
+      "method": "The Serpent's Heart DLC 流程攻略，含 Coded Message 的取得位置",
+      "review": "2026-11-21 核对 Coded Message 段落；不复制正文",
+      "medium": "text",
+      "role": "guide"
     }
   }
 }

@@ -386,10 +386,10 @@ fn dataset_contains_no_fake_points_or_unbacked_exact_mappings() {
         }
     }
     assert_eq!(
-        mappings, 384,
-        "12 条既有组级/区域线索 + 372 条逐条攻略映射（352 必收 + 20 DLC）"
+        mappings, 399,
+        "12 条既有组级/区域线索 + 387 条逐条攻略映射（352 必收 + 35 DLC）"
     );
-    assert_eq!(exact, 372, "逐条攻略映射数量");
+    assert_eq!(exact, 387, "逐条攻略映射数量");
     let dlc_item = dataset
         .items
         .get("0x116D04CB")

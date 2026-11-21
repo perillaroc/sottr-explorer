@@ -535,7 +535,22 @@
         "dlc": null,
         "notes": []
       },
-      "location_mappings": [],
+      "location_mappings": [
+        {
+          "mapping_kind": "exact_guide_item",
+          "region_id": "mission_of_san_juan",
+          "guide_group_id": null,
+          "guide_item": "Final area: solve the Xquic statue puzzle (shrine to Xquic)",
+          "target_count": 1,
+          "coordinates": null,
+          "map_transform": null,
+          "applicable_mode": "campaign",
+          "applicable_platform": null,
+          "source_refs": [
+            "src:neoseeker-path-home"
+          ]
+        }
+      ],
       "source_refs": [
         "src:trrebootmodtools-dict"
       ],
@@ -2444,7 +2459,22 @@
         "dlc": null,
         "notes": []
       },
-      "location_mappings": [],
+      "location_mappings": [
+        {
+          "mapping_kind": "exact_guide_item",
+          "region_id": "mission_of_san_juan",
+          "guide_group_id": null,
+          "guide_item": "Climb the opposite wall past the crab symbols for the Document - Trinity Log",
+          "target_count": 1,
+          "coordinates": null,
+          "map_transform": null,
+          "applicable_mode": "campaign",
+          "applicable_platform": null,
+          "source_refs": [
+            "src:neoseeker-grand-caiman"
+          ]
+        }
+      ],
       "source_refs": [
         "src:trrebootmodtools-dict"
       ],
@@ -2844,7 +2874,22 @@
         "dlc": null,
         "notes": []
       },
-      "location_mappings": [],
+      "location_mappings": [
+        {
+          "mapping_kind": "exact_guide_item",
+          "region_id": "mission_of_san_juan",
+          "guide_group_id": null,
+          "guide_item": "Crypt: collect the crab from the crate on the upper level",
+          "target_count": 1,
+          "coordinates": null,
+          "map_transform": null,
+          "applicable_mode": "campaign",
+          "applicable_platform": null,
+          "source_refs": [
+            "src:neoseeker-grand-caiman"
+          ]
+        }
+      ],
       "source_refs": [
         "src:trrebootmodtools-dict"
       ],
@@ -2984,7 +3029,22 @@
         "dlc": null,
         "notes": []
       },
-      "location_mappings": [],
+      "location_mappings": [
+        {
+          "mapping_kind": "exact_guide_item",
+          "region_id": "mission_of_san_juan",
+          "guide_group_id": null,
+          "guide_item": "Chapel: find the Document - Handwritten Sheet",
+          "target_count": 1,
+          "coordinates": null,
+          "map_transform": null,
+          "applicable_mode": "campaign",
+          "applicable_platform": null,
+          "source_refs": [
+            "src:neoseeker-grand-caiman"
+          ]
+        }
+      ],
       "source_refs": [
         "src:trrebootmodtools-dict"
       ],
@@ -6891,7 +6951,22 @@
         "dlc": null,
         "notes": []
       },
-      "location_mappings": [],
+      "location_mappings": [
+        {
+          "mapping_kind": "exact_guide_item",
+          "region_id": "paititi",
+          "guide_group_id": null,
+          "guide_item": "Climb the marked wall; duck through the cutscene to obtain the Coded Message",
+          "target_count": 1,
+          "coordinates": null,
+          "map_transform": null,
+          "applicable_mode": "campaign",
+          "applicable_platform": null,
+          "source_refs": [
+            "src:fextralife-serpents-heart"
+          ]
+        }
+      ],
       "source_refs": [
         "src:trrebootmodtools-dict"
       ],
@@ -12063,7 +12138,22 @@
         "dlc": null,
         "notes": []
       },
-      "location_mappings": [],
+      "location_mappings": [
+        {
+          "mapping_kind": "exact_guide_item",
+          "region_id": "paititi",
+          "guide_group_id": null,
+          "guide_item": "Pass the ruins' gate; examine the Mural - The Challengers' Trail on the left",
+          "target_count": 1,
+          "coordinates": null,
+          "map_transform": null,
+          "applicable_mode": "campaign",
+          "applicable_platform": null,
+          "source_refs": [
+            "src:neoseeker-serpents-heart"
+          ]
+        }
+      ],
       "source_refs": [
         "src:trrebootmodtools-dict"
       ],
@@ -12218,7 +12308,22 @@
         "dlc": null,
         "notes": []
       },
-      "location_mappings": [],
+      "location_mappings": [
+        {
+          "mapping_kind": "exact_guide_item",
+          "region_id": "mission_of_san_juan",
+          "guide_group_id": null,
+          "guide_item": "Grapple the hanging quipus to examine the Mural - In Honor of Xquic",
+          "target_count": 1,
+          "coordinates": null,
+          "map_transform": null,
+          "applicable_mode": "campaign",
+          "applicable_platform": null,
+          "source_refs": [
+            "src:neoseeker-path-home"
+          ]
+        }
+      ],
       "source_refs": [
         "src:trrebootmodtools-dict"
       ],
@@ -17626,7 +17731,22 @@
         "dlc": null,
         "notes": []
       },
-      "location_mappings": [],
+      "location_mappings": [
+        {
+          "mapping_kind": "exact_guide_item",
+          "region_id": "paititi",
+          "guide_group_id": null,
+          "guide_item": "Cross the thin walkway and examine the Mural - Exiled Twins",
+          "target_count": 1,
+          "coordinates": null,
+          "map_transform": null,
+          "applicable_mode": "campaign",
+          "applicable_platform": null,
+          "source_refs": [
+            "src:neoseeker-nightmare"
+          ]
+        }
+      ],
       "source_refs": [
         "src:trrebootmodtools-dict"
       ],
@@ -18412,7 +18532,22 @@
         "dlc": null,
         "notes": []
       },
-      "location_mappings": [],
+      "location_mappings": [
+        {
+          "mapping_kind": "exact_guide_item",
+          "region_id": "mission_of_san_juan",
+          "guide_group_id": null,
+          "guide_item": "Collect the Document - Trinity's Directions before entering the Challenge Tomb",
+          "target_count": 1,
+          "coordinates": null,
+          "map_transform": null,
+          "applicable_mode": "campaign",
+          "applicable_platform": null,
+          "source_refs": [
+            "src:neoseeker-path-home"
+          ]
+        }
+      ],
       "source_refs": [
         "src:trrebootmodtools-dict"
       ],
@@ -18520,7 +18655,22 @@
         "dlc": null,
         "notes": []
       },
-      "location_mappings": [],
+      "location_mappings": [
+        {
+          "mapping_kind": "exact_guide_item",
+          "region_id": "paititi",
+          "guide_group_id": null,
+          "guide_item": "Collect the Document - Instrument Blueprint from the ground before prying open the mechanism",
+          "target_count": 1,
+          "coordinates": null,
+          "map_transform": null,
+          "applicable_mode": "campaign",
+          "applicable_platform": null,
+          "source_refs": [
+            "src:neoseeker-nightmare"
+          ]
+        }
+      ],
       "source_refs": [
         "src:trrebootmodtools-dict"
       ],
@@ -18570,7 +18720,22 @@
         "dlc": null,
         "notes": []
       },
-      "location_mappings": [],
+      "location_mappings": [
+        {
+          "mapping_kind": "exact_guide_item",
+          "region_id": "paititi",
+          "guide_group_id": null,
+          "guide_item": "Climb the stairs and look right for the Document - Evaluation",
+          "target_count": 1,
+          "coordinates": null,
+          "map_transform": null,
+          "applicable_mode": "campaign",
+          "applicable_platform": null,
+          "source_refs": [
+            "src:neoseeker-price-of-survival"
+          ]
+        }
+      ],
       "source_refs": [
         "src:trrebootmodtools-dict"
       ],
@@ -18740,7 +18905,22 @@
         "dlc": null,
         "notes": []
       },
-      "location_mappings": [],
+      "location_mappings": [
+        {
+          "mapping_kind": "exact_guide_item",
+          "region_id": "paititi",
+          "guide_group_id": null,
+          "guide_item": "Climb the ledges to the split with the Mural - Gathering Followers",
+          "target_count": 1,
+          "coordinates": null,
+          "map_transform": null,
+          "applicable_mode": "campaign",
+          "applicable_platform": null,
+          "source_refs": [
+            "src:neoseeker-nightmare"
+          ]
+        }
+      ],
       "source_refs": [
         "src:trrebootmodtools-dict"
       ],
@@ -22148,7 +22328,22 @@
         "dlc": null,
         "notes": []
       },
-      "location_mappings": [],
+      "location_mappings": [
+        {
+          "mapping_kind": "exact_guide_item",
+          "region_id": "mission_of_san_juan",
+          "guide_group_id": null,
+          "guide_item": "Enter the temple and examine the Mural - In Honor of Zipacna",
+          "target_count": 1,
+          "coordinates": null,
+          "map_transform": null,
+          "applicable_mode": "campaign",
+          "applicable_platform": null,
+          "source_refs": [
+            "src:neoseeker-grand-caiman"
+          ]
+        }
+      ],
       "source_refs": [
         "src:trrebootmodtools-dict"
       ],
@@ -22713,7 +22908,22 @@
         "dlc": null,
         "notes": []
       },
-      "location_mappings": [],
+      "location_mappings": [
+        {
+          "mapping_kind": "exact_guide_item",
+          "region_id": "paititi",
+          "guide_group_id": null,
+          "guide_item": "Find Amaru and Sayri's secret place: hidden path with the Document - Amaru's Note",
+          "target_count": 1,
+          "coordinates": null,
+          "map_transform": null,
+          "applicable_mode": "campaign",
+          "applicable_platform": null,
+          "source_refs": [
+            "src:neoseeker-price-of-survival"
+          ]
+        }
+      ],
       "source_refs": [
         "src:trrebootmodtools-dict"
       ],
@@ -26723,7 +26933,22 @@
         "dlc": null,
         "notes": []
       },
-      "location_mappings": [],
+      "location_mappings": [
+        {
+          "mapping_kind": "exact_guide_item",
+          "region_id": "paititi",
+          "guide_group_id": null,
+          "guide_item": "Scramble up the right wall and examine the Mural - History of the Godslayer",
+          "target_count": 1,
+          "coordinates": null,
+          "map_transform": null,
+          "applicable_mode": "campaign",
+          "applicable_platform": null,
+          "source_refs": [
+            "src:neoseeker-serpents-heart"
+          ]
+        }
+      ],
       "source_refs": [
         "src:trrebootmodtools-dict"
       ],
@@ -28305,6 +28530,72 @@
       "redistributable": "pending",
       "method": "The Pillar DLC 逐段剧情与古墓攻略，含 4 文献 / 3 壁画与剧情物品",
       "review": "2026-11-21 核对 8 条 DLC 条目名与对应段落；不复制正文",
+      "medium": "text",
+      "role": "guide"
+    },
+    "src:neoseeker-nightmare": {
+      "url": "https://www.neoseeker.com/shadow-of-the-tomb-raider/DLC/The_Nightmare",
+      "fixed_revision": null,
+      "accessed": "2026-11-21",
+      "license": "站点保留权利；仅链接与事实引用",
+      "redistributable": "pending",
+      "method": "The Nightmare DLC 逐段攻略，含 2 壁画 / 1 文献的位置",
+      "review": "2026-11-21 通过 Wayback 归档核对 3 条条目名与段落；不复制正文",
+      "medium": "text",
+      "role": "guide"
+    },
+    "src:neoseeker-price-of-survival": {
+      "url": "https://www.neoseeker.com/shadow-of-the-tomb-raider/DLC/The_Price_of_Survival",
+      "fixed_revision": null,
+      "accessed": "2026-11-21",
+      "license": "站点保留权利；仅链接与事实引用",
+      "redistributable": "pending",
+      "method": "The Price of Survival DLC 逐段攻略，含 2 条文献的位置",
+      "review": "2026-11-21 通过 Wayback 归档核对 2 条条目名与段落；不复制正文",
+      "medium": "text",
+      "role": "guide"
+    },
+    "src:neoseeker-serpents-heart": {
+      "url": "https://www.neoseeker.com/shadow-of-the-tomb-raider/DLC/The_Serpents_Heart",
+      "fixed_revision": null,
+      "accessed": "2026-11-21",
+      "license": "站点保留权利；仅链接与事实引用",
+      "redistributable": "pending",
+      "method": "The Serpent's Heart DLC 逐段攻略，含 2 幅壁画的位置",
+      "review": "2026-11-21 通过 Wayback 归档核对 2 条条目名与段落；不复制正文",
+      "medium": "text",
+      "role": "guide"
+    },
+    "src:neoseeker-grand-caiman": {
+      "url": "https://www.neoseeker.com/shadow-of-the-tomb-raider/DLC/The_Grand_Caiman",
+      "fixed_revision": null,
+      "accessed": "2026-11-21",
+      "license": "站点保留权利；仅链接与事实引用",
+      "redistributable": "pending",
+      "method": "The Grand Caiman DLC 逐段攻略，含 2 文献 / 1 壁画 / 1 遗物的位置",
+      "review": "2026-11-21 通过 Wayback 归档核对 4 条条目名与段落；不复制正文",
+      "medium": "text",
+      "role": "guide"
+    },
+    "src:neoseeker-path-home": {
+      "url": "https://www.neoseeker.com/shadow-of-the-tomb-raider/DLC/The_Path_Home",
+      "fixed_revision": null,
+      "accessed": "2026-11-21",
+      "license": "站点保留权利；仅链接与事实引用",
+      "redistributable": "pending",
+      "method": "The Path Home DLC 逐段攻略，含 1 文献 / 1 壁画的位置",
+      "review": "2026-11-21 通过 Wayback 归档核对 2 条条目名与段落；不复制正文",
+      "medium": "text",
+      "role": "guide"
+    },
+    "src:fextralife-serpents-heart": {
+      "url": "https://fextralife.com/shadow-of-the-tomb-raider-the-serpents-heart-dlc-guide/",
+      "fixed_revision": null,
+      "accessed": "2026-11-21",
+      "license": "站点保留权利；仅链接与事实引用",
+      "redistributable": "pending",
+      "method": "The Serpent's Heart DLC 流程攻略，含 Coded Message 的取得位置",
+      "review": "2026-11-21 核对 Coded Message 段落；不复制正文",
       "medium": "text",
       "role": "guide"
     }

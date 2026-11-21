@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0.0",
-  "guide_version": "1.1.0",
-  "generated_from": "manual curation; Stella collectible pages, 2026-11-15 batch; Stella DLC pages, 2026-11-21 batch (DLC 1-2)",
+  "guide_version": "1.3.0",
+  "generated_from": "manual curation; Stella collectible pages, 2026-11-15 batch; Stella DLC pages, 2026-11-21 batch (DLC 1-2); Neoseeker DLC walkthroughs, 2026-11-21 batch (DLC 3-7)",
   "sources": {
     "src:stella-all-artifacts": {
       "url": "https://tombraiders.net/stella/walks/TR11walk/collectibles/all-artifacts.html",
@@ -286,6 +286,72 @@
       "redistributable": "pending",
       "method": "The Pillar DLC 逐段剧情与古墓攻略，含 4 文献 / 3 壁画与剧情物品",
       "review": "2026-11-21 核对 8 条 DLC 条目名与对应段落；不复制正文",
+      "medium": "text",
+      "role": "guide"
+    },
+    "src:neoseeker-nightmare": {
+      "url": "https://www.neoseeker.com/shadow-of-the-tomb-raider/DLC/The_Nightmare",
+      "fixed_revision": null,
+      "accessed": "2026-11-21",
+      "license": "站点保留权利；仅链接与事实引用",
+      "redistributable": "pending",
+      "method": "The Nightmare DLC 逐段攻略，含 2 壁画 / 1 文献的位置",
+      "review": "2026-11-21 通过 Wayback 归档核对 3 条条目名与段落；不复制正文",
+      "medium": "text",
+      "role": "guide"
+    },
+    "src:neoseeker-price-of-survival": {
+      "url": "https://www.neoseeker.com/shadow-of-the-tomb-raider/DLC/The_Price_of_Survival",
+      "fixed_revision": null,
+      "accessed": "2026-11-21",
+      "license": "站点保留权利；仅链接与事实引用",
+      "redistributable": "pending",
+      "method": "The Price of Survival DLC 逐段攻略，含 2 条文献的位置",
+      "review": "2026-11-21 通过 Wayback 归档核对 2 条条目名与段落；不复制正文",
+      "medium": "text",
+      "role": "guide"
+    },
+    "src:neoseeker-serpents-heart": {
+      "url": "https://www.neoseeker.com/shadow-of-the-tomb-raider/DLC/The_Serpents_Heart",
+      "fixed_revision": null,
+      "accessed": "2026-11-21",
+      "license": "站点保留权利；仅链接与事实引用",
+      "redistributable": "pending",
+      "method": "The Serpent's Heart DLC 逐段攻略，含 2 幅壁画的位置",
+      "review": "2026-11-21 通过 Wayback 归档核对 2 条条目名与段落；不复制正文",
+      "medium": "text",
+      "role": "guide"
+    },
+    "src:neoseeker-grand-caiman": {
+      "url": "https://www.neoseeker.com/shadow-of-the-tomb-raider/DLC/The_Grand_Caiman",
+      "fixed_revision": null,
+      "accessed": "2026-11-21",
+      "license": "站点保留权利；仅链接与事实引用",
+      "redistributable": "pending",
+      "method": "The Grand Caiman DLC 逐段攻略，含 2 文献 / 1 壁画 / 1 遗物的位置",
+      "review": "2026-11-21 通过 Wayback 归档核对 4 条条目名与段落；不复制正文",
+      "medium": "text",
+      "role": "guide"
+    },
+    "src:neoseeker-path-home": {
+      "url": "https://www.neoseeker.com/shadow-of-the-tomb-raider/DLC/The_Path_Home",
+      "fixed_revision": null,
+      "accessed": "2026-11-21",
+      "license": "站点保留权利；仅链接与事实引用",
+      "redistributable": "pending",
+      "method": "The Path Home DLC 逐段攻略，含 1 文献 / 1 壁画的位置",
+      "review": "2026-11-21 通过 Wayback 归档核对 2 条条目名与段落；不复制正文",
+      "medium": "text",
+      "role": "guide"
+    },
+    "src:fextralife-serpents-heart": {
+      "url": "https://fextralife.com/shadow-of-the-tomb-raider-the-serpents-heart-dlc-guide/",
+      "fixed_revision": null,
+      "accessed": "2026-11-21",
+      "license": "站点保留权利；仅链接与事实引用",
+      "redistributable": "pending",
+      "method": "The Serpent's Heart DLC 流程攻略，含 Coded Message 的取得位置",
+      "review": "2026-11-21 核对 Coded Message 段落；不复制正文",
       "medium": "text",
       "role": "guide"
     }
@@ -4095,6 +4161,171 @@
         "confidence": "verified",
         "verified_at": "2026-11-21",
         "note": "Stella DLC 页面在对应剧情/地点段落直接给出条目名。"
+      }
+    ],
+    "0xA8615E3E": [
+      {
+        "source_id": "src:neoseeker-nightmare",
+        "region_id": "paititi",
+        "locator": "Collect the Document - Instrument Blueprint from the ground before prying open the mechanism",
+        "scope": "item",
+        "confidence": "verified",
+        "verified_at": "2026-11-21",
+        "note": "Neoseeker 攻略页在对应段落直接给出条目名与位置。"
+      }
+    ],
+    "0xA0040AA7": [
+      {
+        "source_id": "src:neoseeker-nightmare",
+        "region_id": "paititi",
+        "locator": "Cross the thin walkway and examine the Mural - Exiled Twins",
+        "scope": "item",
+        "confidence": "verified",
+        "verified_at": "2026-11-21",
+        "note": "Neoseeker 攻略页在对应段落直接给出条目名与位置。"
+      }
+    ],
+    "0xAB453584": [
+      {
+        "source_id": "src:neoseeker-nightmare",
+        "region_id": "paititi",
+        "locator": "Climb the ledges to the split with the Mural - Gathering Followers",
+        "scope": "item",
+        "confidence": "verified",
+        "verified_at": "2026-11-21",
+        "note": "Neoseeker 攻略页在对应段落直接给出条目名与位置。"
+      }
+    ],
+    "0xD2024132": [
+      {
+        "source_id": "src:neoseeker-price-of-survival",
+        "region_id": "paititi",
+        "locator": "Find Amaru and Sayri's secret place: hidden path with the Document - Amaru's Note",
+        "scope": "item",
+        "confidence": "verified",
+        "verified_at": "2026-11-21",
+        "note": "Neoseeker 攻略页在对应段落直接给出条目名与位置。"
+      }
+    ],
+    "0xA9066A63": [
+      {
+        "source_id": "src:neoseeker-price-of-survival",
+        "region_id": "paititi",
+        "locator": "Climb the stairs and look right for the Document - Evaluation",
+        "scope": "item",
+        "confidence": "verified",
+        "verified_at": "2026-11-21",
+        "note": "Neoseeker 攻略页在对应段落直接给出条目名与位置。"
+      }
+    ],
+    "0x82770BFB": [
+      {
+        "source_id": "src:neoseeker-serpents-heart",
+        "region_id": "paititi",
+        "locator": "Pass the ruins' gate; examine the Mural - The Challengers' Trail on the left",
+        "scope": "item",
+        "confidence": "verified",
+        "verified_at": "2026-11-21",
+        "note": "Neoseeker 写作 The Challengers' Trail；图鉴名为 The Challengers' Trial，位置与壁画一致。"
+      }
+    ],
+    "0xF60968A7": [
+      {
+        "source_id": "src:neoseeker-serpents-heart",
+        "region_id": "paititi",
+        "locator": "Scramble up the right wall and examine the Mural - History of the Godslayer",
+        "scope": "item",
+        "confidence": "verified",
+        "verified_at": "2026-11-21",
+        "note": "Neoseeker 攻略页在对应段落直接给出条目名与位置。"
+      }
+    ],
+    "0x153C563F": [
+      {
+        "source_id": "src:neoseeker-grand-caiman",
+        "region_id": "mission_of_san_juan",
+        "locator": "Climb the opposite wall past the crab symbols for the Document - Trinity Log",
+        "scope": "item",
+        "confidence": "verified",
+        "verified_at": "2026-11-21",
+        "note": "Neoseeker 攻略页在对应段落直接给出条目名与位置。"
+      }
+    ],
+    "0x21F30738": [
+      {
+        "source_id": "src:neoseeker-grand-caiman",
+        "region_id": "mission_of_san_juan",
+        "locator": "Chapel: find the Document - Handwritten Sheet",
+        "scope": "item",
+        "confidence": "verified",
+        "verified_at": "2026-11-21",
+        "note": "Neoseeker 攻略页在对应段落直接给出条目名与位置。"
+      }
+    ],
+    "0xCC7B3FA7": [
+      {
+        "source_id": "src:neoseeker-grand-caiman",
+        "region_id": "mission_of_san_juan",
+        "locator": "Enter the temple and examine the Mural - In Honor of Zipacna",
+        "scope": "item",
+        "confidence": "verified",
+        "verified_at": "2026-11-21",
+        "note": "Neoseeker 攻略页在对应段落直接给出条目名与位置。"
+      }
+    ],
+    "0x1CD89B7B": [
+      {
+        "source_id": "src:neoseeker-grand-caiman",
+        "region_id": "mission_of_san_juan",
+        "locator": "Crypt: collect the crab from the crate on the upper level",
+        "scope": "item",
+        "confidence": "verified",
+        "verified_at": "2026-11-21",
+        "note": "Neoseeker 攻略页在对应段落直接给出条目名与位置。"
+      }
+    ],
+    "0xA6C0BB36": [
+      {
+        "source_id": "src:neoseeker-path-home",
+        "region_id": "mission_of_san_juan",
+        "locator": "Collect the Document - Trinity's Directions before entering the Challenge Tomb",
+        "scope": "item",
+        "confidence": "verified",
+        "verified_at": "2026-11-21",
+        "note": "Neoseeker 攻略页在对应段落直接给出条目名与位置。"
+      }
+    ],
+    "0x83DE3E3A": [
+      {
+        "source_id": "src:neoseeker-path-home",
+        "region_id": "mission_of_san_juan",
+        "locator": "Grapple the hanging quipus to examine the Mural - In Honor of Xquic",
+        "scope": "item",
+        "confidence": "verified",
+        "verified_at": "2026-11-21",
+        "note": "Neoseeker 攻略页在对应段落直接给出条目名与位置。"
+      }
+    ],
+    "0x5332F9D0": [
+      {
+        "source_id": "src:fextralife-serpents-heart",
+        "region_id": "paititi",
+        "locator": "Climb the marked wall; duck through the cutscene to obtain the Coded Message",
+        "scope": "item",
+        "confidence": "verified",
+        "verified_at": "2026-11-21",
+        "note": "Fextralife 在潜入段落直接给出 Coded Message。"
+      }
+    ],
+    "0x053CAD08": [
+      {
+        "source_id": "src:neoseeker-path-home",
+        "region_id": "mission_of_san_juan",
+        "locator": "Final area: solve the Xquic statue puzzle (shrine to Xquic)",
+        "scope": "item",
+        "confidence": "verified",
+        "verified_at": "2026-11-21",
+        "note": "Neoseeker 的最终区域为 Xquic 雕像谜题；Virtual Lara 将 Fate of the Yaaxil 描述为该神龛开启后的最终奖励。"
       }
     ]
   }
