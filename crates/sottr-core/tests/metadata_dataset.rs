@@ -386,10 +386,24 @@ fn dataset_contains_no_fake_points_or_unbacked_exact_mappings() {
         }
     }
     assert_eq!(
-        mappings, 364,
-        "12 条既有组级/区域线索 + 352 条逐条攻略映射"
+        mappings, 384,
+        "12 条既有组级/区域线索 + 372 条逐条攻略映射（352 必收 + 20 DLC）"
     );
-    assert_eq!(exact, 352, "逐条攻略映射数量");
+    assert_eq!(exact, 372, "逐条攻略映射数量");
+    let dlc_item = dataset
+        .items
+        .get("0x116D04CB")
+        .expect("DLC 1 条目应存在于元数据");
+    let dlc_mapping = dlc_item
+        .location_mappings
+        .iter()
+        .find(|mapping| mapping.mapping_kind == MappingKind::ExactGuideItem)
+        .expect("DLC 1 条目应有精确攻略映射");
+    assert_eq!(
+        dlc_mapping.guide_item.as_deref(),
+        Some("Forge tomb: top of the ramp right of the jaguar-head handle")
+    );
+    assert_eq!(dlc_mapping.region_id.as_deref(), Some("kuwaq_yaku"));
     for group in dataset.guide_groups.values() {
         if group.counter_keys.is_empty() {
             assert!(

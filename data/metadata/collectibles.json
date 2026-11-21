@@ -495,7 +495,22 @@
         "dlc": null,
         "notes": []
       },
-      "location_mappings": [],
+      "location_mappings": [
+        {
+          "mapping_kind": "exact_guide_item",
+          "region_id": "kuwaq_yaku",
+          "guide_group_id": null,
+          "guide_item": "Hunting Grounds east end: dig behind the squat palm",
+          "target_count": 1,
+          "coordinates": null,
+          "map_transform": null,
+          "applicable_mode": "campaign",
+          "applicable_platform": null,
+          "source_refs": [
+            "src:stella-forge-dlc"
+          ]
+        }
+      ],
       "source_refs": [
         "src:trrebootmodtools-dict"
       ],
@@ -735,7 +750,22 @@
         "dlc": null,
         "notes": []
       },
-      "location_mappings": [],
+      "location_mappings": [
+        {
+          "mapping_kind": "exact_guide_item",
+          "region_id": "paititi",
+          "guide_group_id": null,
+          "guide_item": "Path of Huracan: table near the Kukulkan regalia",
+          "target_count": 1,
+          "coordinates": null,
+          "map_transform": null,
+          "applicable_mode": "campaign",
+          "applicable_platform": null,
+          "source_refs": [
+            "src:stella-pillar-dlc"
+          ]
+        }
+      ],
       "source_refs": [
         "src:trrebootmodtools-dict"
       ],
@@ -2104,7 +2134,22 @@
         "dlc": null,
         "notes": []
       },
-      "location_mappings": [],
+      "location_mappings": [
+        {
+          "mapping_kind": "exact_guide_item",
+          "region_id": "kuwaq_yaku",
+          "guide_group_id": null,
+          "guide_item": "Forge tomb: top of the ramp right of the jaguar-head handle",
+          "target_count": 1,
+          "coordinates": null,
+          "map_transform": null,
+          "applicable_mode": "campaign",
+          "applicable_platform": null,
+          "source_refs": [
+            "src:stella-forge-dlc"
+          ]
+        }
+      ],
       "source_refs": [
         "src:trrebootmodtools-dict"
       ],
@@ -2129,7 +2174,22 @@
         "dlc": null,
         "notes": []
       },
-      "location_mappings": [],
+      "location_mappings": [
+        {
+          "mapping_kind": "exact_guide_item",
+          "region_id": "kuwaq_yaku",
+          "guide_group_id": null,
+          "guide_item": "Forge tomb: doorway right of the falling lava",
+          "target_count": 1,
+          "coordinates": null,
+          "map_transform": null,
+          "applicable_mode": "campaign",
+          "applicable_platform": null,
+          "source_refs": [
+            "src:stella-forge-dlc"
+          ]
+        }
+      ],
       "source_refs": [
         "src:trrebootmodtools-dict"
       ],
@@ -2949,7 +3009,22 @@
         "dlc": null,
         "notes": []
       },
-      "location_mappings": [],
+      "location_mappings": [
+        {
+          "mapping_kind": "exact_guide_item",
+          "region_id": "paititi",
+          "guide_group_id": null,
+          "guide_item": "Path of Huracan: campsite below the gap",
+          "target_count": 1,
+          "coordinates": null,
+          "map_transform": null,
+          "applicable_mode": "campaign",
+          "applicable_platform": null,
+          "source_refs": [
+            "src:stella-pillar-dlc"
+          ]
+        }
+      ],
       "source_refs": [
         "src:trrebootmodtools-dict"
       ],
@@ -4115,7 +4190,22 @@
         "dlc": null,
         "notes": []
       },
-      "location_mappings": [],
+      "location_mappings": [
+        {
+          "mapping_kind": "exact_guide_item",
+          "region_id": "paititi",
+          "guide_group_id": null,
+          "guide_item": "Path of Huracan: right wall near the empty receptacle",
+          "target_count": 1,
+          "coordinates": null,
+          "map_transform": null,
+          "applicable_mode": "campaign",
+          "applicable_platform": null,
+          "source_refs": [
+            "src:stella-pillar-dlc"
+          ]
+        }
+      ],
       "source_refs": [
         "src:trrebootmodtools-dict"
       ],
@@ -6356,7 +6446,22 @@
         "dlc": null,
         "notes": []
       },
-      "location_mappings": [],
+      "location_mappings": [
+        {
+          "mapping_kind": "exact_guide_item",
+          "region_id": "kuwaq_yaku",
+          "guide_group_id": null,
+          "guide_item": "Echoes of the Past: examine the map at Diego's house",
+          "target_count": 1,
+          "coordinates": null,
+          "map_transform": null,
+          "applicable_mode": "campaign",
+          "applicable_platform": null,
+          "source_refs": [
+            "src:stella-forge-dlc"
+          ]
+        }
+      ],
       "source_refs": [
         "src:trrebootmodtools-dict"
       ],
@@ -7116,7 +7221,22 @@
         "dlc": null,
         "notes": []
       },
-      "location_mappings": [],
+      "location_mappings": [
+        {
+          "mapping_kind": "exact_guide_item",
+          "region_id": "kuwaq_yaku",
+          "guide_group_id": null,
+          "guide_item": "Forge tomb: sunny ledge reached by the pendulum",
+          "target_count": 1,
+          "coordinates": null,
+          "map_transform": null,
+          "applicable_mode": "campaign",
+          "applicable_platform": null,
+          "source_refs": [
+            "src:stella-forge-dlc"
+          ]
+        }
+      ],
       "source_refs": [
         "src:trrebootmodtools-dict"
       ],
@@ -9280,7 +9400,22 @@
         "dlc": null,
         "notes": []
       },
-      "location_mappings": [],
+      "location_mappings": [
+        {
+          "mapping_kind": "exact_guide_item",
+          "region_id": "paititi",
+          "guide_group_id": null,
+          "guide_item": "Path of Huracan: anteroom west alcove",
+          "target_count": 1,
+          "coordinates": null,
+          "map_transform": null,
+          "applicable_mode": "campaign",
+          "applicable_platform": null,
+          "source_refs": [
+            "src:stella-pillar-dlc"
+          ]
+        }
+      ],
       "source_refs": [
         "src:trrebootmodtools-dict"
       ],
@@ -10984,7 +11119,22 @@
         "dlc": null,
         "notes": []
       },
-      "location_mappings": [],
+      "location_mappings": [
+        {
+          "mapping_kind": "exact_guide_item",
+          "region_id": "paititi",
+          "guide_group_id": null,
+          "guide_item": "Path of Huracan: floor near the empty shield receptacle",
+          "target_count": 1,
+          "coordinates": null,
+          "map_transform": null,
+          "applicable_mode": "campaign",
+          "applicable_platform": null,
+          "source_refs": [
+            "src:stella-pillar-dlc"
+          ]
+        }
+      ],
       "source_refs": [
         "src:trrebootmodtools-dict"
       ],
@@ -11109,7 +11259,22 @@
         "dlc": null,
         "notes": []
       },
-      "location_mappings": [],
+      "location_mappings": [
+        {
+          "mapping_kind": "exact_guide_item",
+          "region_id": "paititi",
+          "guide_group_id": null,
+          "guide_item": "Path of Huracan: right fork wooden walkway",
+          "target_count": 1,
+          "coordinates": null,
+          "map_transform": null,
+          "applicable_mode": "campaign",
+          "applicable_platform": null,
+          "source_refs": [
+            "src:stella-pillar-dlc"
+          ]
+        }
+      ],
       "source_refs": [
         "src:trrebootmodtools-dict"
       ],
@@ -11653,7 +11818,22 @@
         "dlc": null,
         "notes": []
       },
-      "location_mappings": [],
+      "location_mappings": [
+        {
+          "mapping_kind": "exact_guide_item",
+          "region_id": "kuwaq_yaku",
+          "guide_group_id": null,
+          "guide_item": "First ruins: open the sarcophagus in the crypt",
+          "target_count": 1,
+          "coordinates": null,
+          "map_transform": null,
+          "applicable_mode": "campaign",
+          "applicable_platform": null,
+          "source_refs": [
+            "src:stella-forge-dlc"
+          ]
+        }
+      ],
       "source_refs": [
         "src:trrebootmodtools-dict"
       ],
@@ -11908,7 +12088,22 @@
         "dlc": null,
         "notes": []
       },
-      "location_mappings": [],
+      "location_mappings": [
+        {
+          "mapping_kind": "exact_guide_item",
+          "region_id": "kuwaq_yaku",
+          "guide_group_id": null,
+          "guide_item": "Forge tomb: stairs past the jaguar-head switch",
+          "target_count": 1,
+          "coordinates": null,
+          "map_transform": null,
+          "applicable_mode": "campaign",
+          "applicable_platform": null,
+          "source_refs": [
+            "src:stella-forge-dlc"
+          ]
+        }
+      ],
       "source_refs": [
         "src:trrebootmodtools-dict"
       ],
@@ -14457,7 +14652,22 @@
         "dlc": null,
         "notes": []
       },
-      "location_mappings": [],
+      "location_mappings": [
+        {
+          "mapping_kind": "exact_guide_item",
+          "region_id": "kuwaq_yaku",
+          "guide_group_id": null,
+          "guide_item": "Forge tomb: east ledge after the pendulum ride",
+          "target_count": 1,
+          "coordinates": null,
+          "map_transform": null,
+          "applicable_mode": "campaign",
+          "applicable_platform": null,
+          "source_refs": [
+            "src:stella-forge-dlc"
+          ]
+        }
+      ],
       "source_refs": [
         "src:trrebootmodtools-dict"
       ],
@@ -14757,7 +14967,22 @@
         "dlc": null,
         "notes": []
       },
-      "location_mappings": [],
+      "location_mappings": [
+        {
+          "mapping_kind": "exact_guide_item",
+          "region_id": "kuwaq_yaku",
+          "guide_group_id": null,
+          "guide_item": "The Hidden Place: cutscene at Pilar's",
+          "target_count": 1,
+          "coordinates": null,
+          "map_transform": null,
+          "applicable_mode": "campaign",
+          "applicable_platform": null,
+          "source_refs": [
+            "src:stella-forge-dlc"
+          ]
+        }
+      ],
       "source_refs": [
         "src:trrebootmodtools-dict"
       ],
@@ -18475,7 +18700,22 @@
         "dlc": null,
         "notes": []
       },
-      "location_mappings": [],
+      "location_mappings": [
+        {
+          "mapping_kind": "exact_guide_item",
+          "region_id": "kuwaq_yaku",
+          "guide_group_id": null,
+          "guide_item": "Echoes of the Past: received from Abby at Diego's house",
+          "target_count": 1,
+          "coordinates": null,
+          "map_transform": null,
+          "applicable_mode": "campaign",
+          "applicable_platform": null,
+          "source_refs": [
+            "src:stella-forge-dlc"
+          ]
+        }
+      ],
       "source_refs": [
         "src:trrebootmodtools-dict"
       ],
@@ -18525,7 +18765,22 @@
         "dlc": null,
         "notes": []
       },
-      "location_mappings": [],
+      "location_mappings": [
+        {
+          "mapping_kind": "exact_guide_item",
+          "region_id": "kuwaq_yaku",
+          "guide_group_id": null,
+          "guide_item": "Forge tomb: mural on the landing after the last jaguar-head switch",
+          "target_count": 1,
+          "coordinates": null,
+          "map_transform": null,
+          "applicable_mode": "campaign",
+          "applicable_platform": null,
+          "source_refs": [
+            "src:stella-forge-dlc"
+          ]
+        }
+      ],
       "source_refs": [
         "src:trrebootmodtools-dict"
       ],
@@ -20265,7 +20520,22 @@
         "dlc": null,
         "notes": []
       },
-      "location_mappings": [],
+      "location_mappings": [
+        {
+          "mapping_kind": "exact_guide_item",
+          "region_id": "paititi",
+          "guide_group_id": null,
+          "guide_item": "Path of Huracan: anteroom northeast alcove",
+          "target_count": 1,
+          "coordinates": null,
+          "map_transform": null,
+          "applicable_mode": "campaign",
+          "applicable_platform": null,
+          "source_refs": [
+            "src:stella-pillar-dlc"
+          ]
+        }
+      ],
       "source_refs": [
         "src:trrebootmodtools-dict"
       ],
@@ -23235,7 +23505,22 @@
         "dlc": null,
         "notes": []
       },
-      "location_mappings": [],
+      "location_mappings": [
+        {
+          "mapping_kind": "exact_guide_item",
+          "region_id": "kuwaq_yaku",
+          "guide_group_id": null,
+          "guide_item": "The Hidden Place: cutscene at Pilar's",
+          "target_count": 1,
+          "coordinates": null,
+          "map_transform": null,
+          "applicable_mode": "campaign",
+          "applicable_platform": null,
+          "source_refs": [
+            "src:stella-forge-dlc"
+          ]
+        }
+      ],
       "source_refs": [
         "src:trrebootmodtools-dict"
       ],
@@ -24259,7 +24544,22 @@
         "dlc": null,
         "notes": []
       },
-      "location_mappings": [],
+      "location_mappings": [
+        {
+          "mapping_kind": "exact_guide_item",
+          "region_id": "paititi",
+          "guide_group_id": null,
+          "guide_item": "Path of Huracan: inner sanctum stone table",
+          "target_count": 1,
+          "coordinates": null,
+          "map_transform": null,
+          "applicable_mode": "campaign",
+          "applicable_platform": null,
+          "source_refs": [
+            "src:stella-pillar-dlc"
+          ]
+        }
+      ],
       "source_refs": [
         "src:trrebootmodtools-dict"
       ],
@@ -27983,6 +28283,28 @@
       "redistributable": "pending",
       "method": "Manko's Crypt 支线流程（Hearts and Minds Part 2）",
       "review": "2026-11-15 核对页面标题/段落与 unit 位置；不复制正文",
+      "medium": "text",
+      "role": "guide"
+    },
+    "src:stella-forge-dlc": {
+      "url": "https://tombraiders.net/stella/walks/TR11walk/details/forge-dlc.html",
+      "fixed_revision": null,
+      "accessed": "2026-11-21",
+      "license": "站点保留权利；仅链接与事实引用",
+      "redistributable": "pending",
+      "method": "The Forge DLC 逐段剧情与古墓攻略，含 1 遗物 / 3 文献 / 2 壁画与剧情物品",
+      "review": "2026-11-21 核对 12 条 DLC 条目名与对应段落；不复制正文",
+      "medium": "text",
+      "role": "guide"
+    },
+    "src:stella-pillar-dlc": {
+      "url": "https://tombraiders.net/stella/walks/TR11walk/details/pillar-dlc.html",
+      "fixed_revision": null,
+      "accessed": "2026-11-21",
+      "license": "站点保留权利；仅链接与事实引用",
+      "redistributable": "pending",
+      "method": "The Pillar DLC 逐段剧情与古墓攻略，含 4 文献 / 3 壁画与剧情物品",
+      "review": "2026-11-21 核对 8 条 DLC 条目名与对应段落；不复制正文",
       "medium": "text",
       "role": "guide"
     }

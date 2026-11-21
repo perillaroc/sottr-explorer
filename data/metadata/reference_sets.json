@@ -2006,6 +2006,28 @@
       "review": "2026-11-15 核对页面标题/段落与 unit 位置；不复制正文",
       "medium": "text",
       "role": "guide"
+    },
+    "src:stella-forge-dlc": {
+      "url": "https://tombraiders.net/stella/walks/TR11walk/details/forge-dlc.html",
+      "fixed_revision": null,
+      "accessed": "2026-11-21",
+      "license": "站点保留权利；仅链接与事实引用",
+      "redistributable": "pending",
+      "method": "The Forge DLC 逐段剧情与古墓攻略，含 1 遗物 / 3 文献 / 2 壁画与剧情物品",
+      "review": "2026-11-21 核对 12 条 DLC 条目名与对应段落；不复制正文",
+      "medium": "text",
+      "role": "guide"
+    },
+    "src:stella-pillar-dlc": {
+      "url": "https://tombraiders.net/stella/walks/TR11walk/details/pillar-dlc.html",
+      "fixed_revision": null,
+      "accessed": "2026-11-21",
+      "license": "站点保留权利；仅链接与事实引用",
+      "redistributable": "pending",
+      "method": "The Pillar DLC 逐段剧情与古墓攻略，含 4 文献 / 3 壁画与剧情物品",
+      "review": "2026-11-21 核对 8 条 DLC 条目名与对应段落；不复制正文",
+      "medium": "text",
+      "role": "guide"
     }
   }
 }

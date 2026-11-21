@@ -110,10 +110,14 @@ py -3 data/catalog/optional_references.py check
 py -3 data/catalog/check_guides.py              # 结构、来源与覆盖计数
 py -3 data/catalog/check_guides.py --worklist   # 打印仍缺逐条链接的必收条目
 py -3 data/catalog/check_guides.py --worklist --text-only  # 只看无地图的必收条目（当前 0 条待补）
+py -3 data/catalog/check_guides.py --dlc-worklist  # 打印仍缺逐条链接的 DLC 条目
 ```
 
-当前：**352 条** verified item 映射，覆盖全部必收条目（352/352）。
-每条必收都有地图、合集/子关卡指引或逐条攻略来源；`check_guides.py` 的期望计数需随批次显式更新，不允许静默漂移。
+当前：**372 条** verified item 映射——352 条覆盖全部必收条目（352/352），
+20 条覆盖 DLC 1–2（The Forge 12、The Pillar 8）。DLC 3–7 的 22 条仍待补：
+Stella 只有 DLC 1–2 的文字页，Steam 的 DLC 成就指南不含收集品位置，
+现有可访问来源不足以逐条核实。每条必收都有地图、合集/子关卡指引或逐条攻略来源；
+`check_guides.py` 的期望计数需随批次显式更新，不允许静默漂移。
 
 ## 验收（最强的一条）
 

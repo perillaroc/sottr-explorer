@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0.0",
-  "guide_version": "1.0.0",
-  "generated_from": "manual curation; Stella collectible pages, 2026-11-15 batch",
+  "guide_version": "1.1.0",
+  "generated_from": "manual curation; Stella collectible pages, 2026-11-15 batch; Stella DLC pages, 2026-11-21 batch (DLC 1-2)",
   "sources": {
     "src:stella-all-artifacts": {
       "url": "https://tombraiders.net/stella/walks/TR11walk/collectibles/all-artifacts.html",
@@ -264,6 +264,28 @@
       "redistributable": "pending",
       "method": "Manko's Crypt 支线流程（Hearts and Minds Part 2）",
       "review": "2026-11-15 核对页面标题/段落与 unit 位置；不复制正文",
+      "medium": "text",
+      "role": "guide"
+    },
+    "src:stella-forge-dlc": {
+      "url": "https://tombraiders.net/stella/walks/TR11walk/details/forge-dlc.html",
+      "fixed_revision": null,
+      "accessed": "2026-11-21",
+      "license": "站点保留权利；仅链接与事实引用",
+      "redistributable": "pending",
+      "method": "The Forge DLC 逐段剧情与古墓攻略，含 1 遗物 / 3 文献 / 2 壁画与剧情物品",
+      "review": "2026-11-21 核对 12 条 DLC 条目名与对应段落；不复制正文",
+      "medium": "text",
+      "role": "guide"
+    },
+    "src:stella-pillar-dlc": {
+      "url": "https://tombraiders.net/stella/walks/TR11walk/details/pillar-dlc.html",
+      "fixed_revision": null,
+      "accessed": "2026-11-21",
+      "license": "站点保留权利；仅链接与事实引用",
+      "redistributable": "pending",
+      "method": "The Pillar DLC 逐段剧情与古墓攻略，含 4 文献 / 3 壁画与剧情物品",
+      "review": "2026-11-21 核对 8 条 DLC 条目名与对应段落；不复制正文",
       "medium": "text",
       "role": "guide"
     }
@@ -3853,6 +3875,226 @@
         "confidence": "verified",
         "verified_at": "2026-11-15",
         "note": "LLM 整图编号 + 配准距离 71.3 px。"
+      }
+    ],
+    "0xAACA9591": [
+      {
+        "source_id": "src:stella-forge-dlc",
+        "region_id": "kuwaq_yaku",
+        "locator": "Echoes of the Past: received from Abby at Diego's house",
+        "scope": "item",
+        "confidence": "verified",
+        "verified_at": "2026-11-21",
+        "note": "Stella DLC 页面在对应剧情/地点段落直接给出条目名。"
+      }
+    ],
+    "0x4A58B0D6": [
+      {
+        "source_id": "src:stella-forge-dlc",
+        "region_id": "kuwaq_yaku",
+        "locator": "Echoes of the Past: examine the map at Diego's house",
+        "scope": "item",
+        "confidence": "verified",
+        "verified_at": "2026-11-21",
+        "note": "Stella DLC 页面在对应剧情/地点段落直接给出条目名。"
+      }
+    ],
+    "0xDAB1DD87": [
+      {
+        "source_id": "src:stella-forge-dlc",
+        "region_id": "kuwaq_yaku",
+        "locator": "The Hidden Place: cutscene at Pilar's",
+        "scope": "item",
+        "confidence": "verified",
+        "verified_at": "2026-11-21",
+        "note": "Stella DLC 页面在对应剧情/地点段落直接给出条目名。"
+      }
+    ],
+    "0x7DEC396C": [
+      {
+        "source_id": "src:stella-forge-dlc",
+        "region_id": "kuwaq_yaku",
+        "locator": "First ruins: open the sarcophagus in the crypt",
+        "scope": "item",
+        "confidence": "verified",
+        "verified_at": "2026-11-21",
+        "note": "Stella DLC 页面在对应剧情/地点段落直接给出条目名。"
+      }
+    ],
+    "0x04F85CB9": [
+      {
+        "source_id": "src:stella-forge-dlc",
+        "region_id": "kuwaq_yaku",
+        "locator": "Hunting Grounds east end: dig behind the squat palm",
+        "scope": "item",
+        "confidence": "verified",
+        "verified_at": "2026-11-21",
+        "note": "Stella DLC 页面在对应剧情/地点段落直接给出条目名。"
+      }
+    ],
+    "0x93436A24": [
+      {
+        "source_id": "src:stella-forge-dlc",
+        "region_id": "kuwaq_yaku",
+        "locator": "The Hidden Place: cutscene at Pilar's",
+        "scope": "item",
+        "confidence": "verified",
+        "verified_at": "2026-11-21",
+        "note": "Stella DLC 页面在对应剧情/地点段落直接给出条目名。"
+      }
+    ],
+    "0x116D04CB": [
+      {
+        "source_id": "src:stella-forge-dlc",
+        "region_id": "kuwaq_yaku",
+        "locator": "Forge tomb: top of the ramp right of the jaguar-head handle",
+        "scope": "item",
+        "confidence": "verified",
+        "verified_at": "2026-11-21",
+        "note": "Stella DLC 页面在对应剧情/地点段落直接给出条目名。"
+      }
+    ],
+    "0x56FC59E0": [
+      {
+        "source_id": "src:stella-forge-dlc",
+        "region_id": "kuwaq_yaku",
+        "locator": "Forge tomb: sunny ledge reached by the pendulum",
+        "scope": "item",
+        "confidence": "verified",
+        "verified_at": "2026-11-21",
+        "note": "Stella DLC 页面在对应剧情/地点段落直接给出条目名。"
+      }
+    ],
+    "0xABC9E455": [
+      {
+        "source_id": "src:stella-forge-dlc",
+        "region_id": "kuwaq_yaku",
+        "locator": "Forge tomb: mural on the landing after the last jaguar-head switch",
+        "scope": "item",
+        "confidence": "verified",
+        "verified_at": "2026-11-21",
+        "note": "Stella DLC 页面在对应剧情/地点段落直接给出条目名。"
+      }
+    ],
+    "0x119E2BC2": [
+      {
+        "source_id": "src:stella-forge-dlc",
+        "region_id": "kuwaq_yaku",
+        "locator": "Forge tomb: doorway right of the falling lava",
+        "scope": "item",
+        "confidence": "verified",
+        "verified_at": "2026-11-21",
+        "note": "Stella DLC 页面在对应剧情/地点段落直接给出条目名。"
+      }
+    ],
+    "0x82A9C782": [
+      {
+        "source_id": "src:stella-forge-dlc",
+        "region_id": "kuwaq_yaku",
+        "locator": "Forge tomb: stairs past the jaguar-head switch",
+        "scope": "item",
+        "confidence": "verified",
+        "verified_at": "2026-11-21",
+        "note": "Stella DLC 页面在对应剧情/地点段落直接给出条目名。"
+      }
+    ],
+    "0x92C8057E": [
+      {
+        "source_id": "src:stella-forge-dlc",
+        "region_id": "kuwaq_yaku",
+        "locator": "Forge tomb: east ledge after the pendulum ride",
+        "scope": "item",
+        "confidence": "verified",
+        "verified_at": "2026-11-21",
+        "note": "Stella DLC 页面在对应剧情/地点段落直接给出条目名。"
+      }
+    ],
+    "0x64B06DC0": [
+      {
+        "source_id": "src:stella-pillar-dlc",
+        "region_id": "paititi",
+        "locator": "Path of Huracan: anteroom west alcove",
+        "scope": "item",
+        "confidence": "verified",
+        "verified_at": "2026-11-21",
+        "note": "Stella DLC 页面在对应剧情/地点段落直接给出条目名。"
+      }
+    ],
+    "0x7666F866": [
+      {
+        "source_id": "src:stella-pillar-dlc",
+        "region_id": "paititi",
+        "locator": "Path of Huracan: floor near the empty shield receptacle",
+        "scope": "item",
+        "confidence": "verified",
+        "verified_at": "2026-11-21",
+        "note": "Stella DLC 页面在对应剧情/地点段落直接给出条目名。"
+      }
+    ],
+    "0x07DCD3FE": [
+      {
+        "source_id": "src:stella-pillar-dlc",
+        "region_id": "paititi",
+        "locator": "Path of Huracan: table near the Kukulkan regalia",
+        "scope": "item",
+        "confidence": "verified",
+        "verified_at": "2026-11-21",
+        "note": "Stella DLC 页面在对应剧情/地点段落直接给出条目名。"
+      }
+    ],
+    "0x7828DF72": [
+      {
+        "source_id": "src:stella-pillar-dlc",
+        "region_id": "paititi",
+        "locator": "Path of Huracan: right fork wooden walkway",
+        "scope": "item",
+        "confidence": "verified",
+        "verified_at": "2026-11-21",
+        "note": "Stella DLC 页面在对应剧情/地点段落直接给出条目名。"
+      }
+    ],
+    "0xBD6B77BF": [
+      {
+        "source_id": "src:stella-pillar-dlc",
+        "region_id": "paititi",
+        "locator": "Path of Huracan: anteroom northeast alcove",
+        "scope": "item",
+        "confidence": "verified",
+        "verified_at": "2026-11-21",
+        "note": "Stella DLC 页面在对应剧情/地点段落直接给出条目名。"
+      }
+    ],
+    "0x32F3A092": [
+      {
+        "source_id": "src:stella-pillar-dlc",
+        "region_id": "paititi",
+        "locator": "Path of Huracan: right wall near the empty receptacle",
+        "scope": "item",
+        "confidence": "verified",
+        "verified_at": "2026-11-21",
+        "note": "Stella DLC 页面在对应剧情/地点段落直接给出条目名。"
+      }
+    ],
+    "0xE4E77A90": [
+      {
+        "source_id": "src:stella-pillar-dlc",
+        "region_id": "paititi",
+        "locator": "Path of Huracan: inner sanctum stone table",
+        "scope": "item",
+        "confidence": "verified",
+        "verified_at": "2026-11-21",
+        "note": "Stella DLC 页面在对应剧情/地点段落直接给出条目名。"
+      }
+    ],
+    "0x227327D9": [
+      {
+        "source_id": "src:stella-pillar-dlc",
+        "region_id": "paititi",
+        "locator": "Path of Huracan: campsite below the gap",
+        "scope": "item",
+        "confidence": "verified",
+        "verified_at": "2026-11-21",
+        "note": "Stella DLC 页面在对应剧情/地点段落直接给出条目名。"
       }
     ]
   }

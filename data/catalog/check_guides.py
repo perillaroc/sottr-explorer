@@ -25,10 +25,12 @@ GUIDES_PATH = HERE / "guides.json"
 
 # Deliberate coverage gate: update these numbers only when a new batch is committed.
 EXPECTED = {
-    "items": 352,
-    "refs": 352,
-    "verified_item": 352,
+    "items": 372,
+    "refs": 372,
+    "verified_item": 372,
     "required_with_refs": 352,
+    "dlc_with_refs": 20,
+    "dlc_total": 42,
 }
 
 SCOPES = {"item", "collection", "unit"}
@@ -58,10 +60,14 @@ def main() -> int:
     required_ids = {
         item_id for item_id, item in catalog_items.items() if item.get("required_for_100")
     }
+    dlc_ids = {
+        item_id for item_id, item in catalog_items.items() if item.get("is_dlc")
+    }
 
     refs_total = 0
     verified_item = 0
     required_with_refs: set[str] = set()
+    verified_ids: set[str] = set()
     seen: set[tuple[str, str, str]] = set()
 
     for item_id, refs in guides.get("items", {}).items():
@@ -107,6 +113,7 @@ def main() -> int:
             refs_total += 1
             if scope == "item" and confidence == "verified":
                 verified_item += 1
+                verified_ids.add(item_id)
                 if item_id in required_ids:
                     required_with_refs.add(item_id)
 
@@ -115,6 +122,8 @@ def main() -> int:
         "refs": refs_total,
         "verified_item": verified_item,
         "required_with_refs": len(required_with_refs),
+        "dlc_with_refs": len(dlc_ids & verified_ids),
+        "dlc_total": len(dlc_ids),
     }
     for key, expected in EXPECTED.items():
         if stats[key] != expected:
@@ -125,6 +134,7 @@ def main() -> int:
         + " ".join(f"{key}={value}" for key, value in stats.items())
         + f" required_total={len(required_ids)}"
         + f" uncovered_required={len(required_ids - required_with_refs)}"
+        + f" uncovered_dlc={len(dlc_ids - verified_ids)}"
     )
 
     if "--worklist" in sys.argv[1:]:
@@ -150,6 +160,16 @@ def main() -> int:
                 f"{item_id}\t{region}\t{category}"
                 f"{'/' + subcategory if subcategory else ''}\tunit={unit}"
                 f"\tnote={note_scope}"
+            )
+
+    if "--dlc-worklist" in sys.argv[1:]:
+        pending = sorted(dlc_ids - verified_ids)
+        print(f"\ndlc worklist: DLC items without a verified item link, {len(pending)} items")
+        for item_id in pending:
+            item = catalog_items[item_id]
+            print(
+                f"{item_id}\t{item.get('collection')}\t{item.get('region_slug')}"
+                f"\tunit={item.get('unit')}\t{item.get('name_en')}"
             )
 
     if errors:
