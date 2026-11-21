@@ -24,18 +24,21 @@
 
 | 可选类别 | 条目 | 参考状态 | 依据 |
 | --- | --- | --- | --- |
-| `strongboxes` 保险箱 | 8 | **已对账** | 存档区域计数器 `Strongboxes`（5 个区域，合计 8）；`validate_region_counters.py` 通过 |
-| `explorer_backpacks` 探险者背包 | 15 | **未知** | 无区域计数器，也无 100% 参考集合；15 只是目录条目数 |
-| `archivist_maps` 档案图 | 19 | **未知** | 同上 |
-| `crypt_entrances` 墓穴入口 | 9 | **未知** | 同上（区域计数器 `Crypts` 对应的是墓穴宝藏 10 条，不是入口） |
+| `strongboxes` 保险箱 | 8 | **已验证** | 存档区域计数器 `Strongboxes`（5 个区域，合计 8）；`validate_region_counters.py` 通过 |
+| `explorer_backpacks` 探险者背包 | 15 | **已验证** | 两个 100% 参考存档均观察到 15/15 |
+| `archivist_maps` 档案图 | 19 | **已验证** | 两个 100% 参考存档均观察到 19/19 |
+| `crypt_entrances` 墓穴入口 | 9 | **已验证** | 两个 100% 参考存档均观察到 9/9（区域计数器 `Crypts` 对应的是墓穴宝藏 10 条，不是入口） |
 | `gym_training` / `test_items` / `croft_manor_extra` | 8 / 2 / 7 | 不适用 | 训练场、测试项与庄园额外记录，不计入收集品 |
 
-界面（`FullCollectionPage`）只对 **已对账** 的类别显示 `已收/总数`；其余可选类别只显示
-已观察数并标「参考数未知」，不把目录条目数当分母。实现表见
+“两个 100% 参考存档”指 `data/metadata/reference_sets.json` 的 `source_save_hashes`
+所对应的 Medium 无 DLC 与 NG+ 全 DLC 存档。界面（`FullCollectionPage`）只对
+**已验证** 的类别显示 `已收/总数`，依据可以是存档区域计数器或 100% 参考存档；
+其余可选类别只显示已观察数并标「参考数未知」，不把目录条目数当分母。实现表见
 `apps/desktop/src/data/optional-references.ts`。
 
 **DLC 故事条目**：42 条，按 7 个合集（`DLC01_COLLECT_STORY`–`DLC07_COLLECT_STORY`）分组，
-在全收集页显示每组已收/总数与进度条，并明确标「不计入 100%」；不进入必收 352 或全收集结论。
+总数 42 由 NG+ 全 DLC 100% 参考存档观察到 42/42 验证。在全收集页显示每组已收/总数与
+进度条，并明确标「不计入 100%」；不进入必收 352 或全收集结论。
 公开的 DLC 包名未在数据中核实，界面用 `DLC01`–`DLC07` 中性标签。
 
 ## 生成与校验

@@ -35,12 +35,21 @@ describe("FullCollectionPage", () => {
     const items = artifacts.findAll('[data-testid="missing-item"]');
     expect(items.length).toBeGreaterThan(0);
 
-    // 可选类别：只给计数，不进入缺失清单。
+    // 可选类别：只给计数，不进入缺失清单；背包/档案图/墓穴入口由 100% 参考存档验证。
     const backpacks = wrapper.find('[data-testid="category-explorer_backpacks"]');
     expect(backpacks.exists()).toBe(true);
     expect(backpacks.text()).toContain("探险者背包");
-    expect(backpacks.text()).toContain("参考数未知");
+    expect(backpacks.text()).toContain("/15");
+    expect(backpacks.text()).toContain("100% 参考存档已验证");
+    expect(backpacks.text()).not.toContain("参考数未知");
     expect(wrapper.find('[data-testid="missing-toggle-explorer_backpacks"]').exists()).toBe(false);
+
+    const archivistMaps = wrapper.find('[data-testid="category-archivist_maps"]');
+    expect(archivistMaps.text()).toContain("/19");
+    expect(archivistMaps.text()).toContain("100% 参考存档已验证");
+    const cryptEntrances = wrapper.find('[data-testid="category-crypt_entrances"]');
+    expect(cryptEntrances.text()).toContain("/9");
+    expect(cryptEntrances.text()).toContain("100% 参考存档已验证");
 
     // 保险箱有区域计数器对账，可以显示分母。
     const strongboxes = wrapper.find('[data-testid="category-strongboxes"]');
@@ -56,6 +65,7 @@ describe("FullCollectionPage", () => {
     // DLC 故事条目：7 个包、合计 42 条，并明确不计入 100%。
     expect(text).toContain("DLC 故事条目（不计入 100%）");
     expect(text).toContain("/42");
+    expect(wrapper.get('[data-testid="dlc-reference-verified"]').text()).toContain("DLC 总数 42");
     expect(wrapper.findAll('[data-testid^="dlc-group-"]')).toHaveLength(7);
     expect(wrapper.find('[data-testid="dlc-group-DLC01"]').exists()).toBe(true);
 

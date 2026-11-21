@@ -21,7 +21,7 @@ import {
   type DlcCollectionProgress,
   type MissingItem,
 } from "../data/catalog";
-import { optionalReferenceStatus } from "../data/optional-references";
+import { DLC_REFERENCE, optionalReferenceBasis, optionalReferenceStatus, optionalReferenceTotal } from "../data/optional-references";
 import AppPageHeader from "./AppPageHeader.vue";
 import CoverageNotice from "./CoverageNotice.vue";
 import UiBadge from "./ui/UiBadge.vue";
@@ -327,8 +327,8 @@ function guidanceLabel(id: string): string {
             <span class="cat-dot" :class="categoryDotClass(category.id)" aria-hidden="true"></span>
             <span class="text-ink">{{ categoryName(category.id, category.name) }}</span>
             <template v-if="optionalReferenceStatus(category.id) === 'verified'">
-              <span class="text-xs tabular-nums text-muted">{{ category.observed }}/{{ category.total }}</span>
-              <span class="text-xs text-muted">· {{ t("fullCollectionPage.matched-to-region-counters") }}</span>
+              <span class="text-xs tabular-nums text-muted">{{ category.observed }}/{{ optionalReferenceTotal(category.id) ?? category.total }}</span>
+              <span class="text-xs text-muted">· {{ optionalReferenceBasis(category.id) === "region_counter" ? t("fullCollectionPage.matched-to-region-counters") : t("fullCollectionPage.matched-to-100-reference-saves") }}</span>
             </template>
             <span
               v-else-if="optionalReferenceStatus(category.id) === 'unknown'"
@@ -344,8 +344,11 @@ function guidanceLabel(id: string): string {
 
         <h2 class="mt-6 mb-2 ui-section-title">{{ t("fullCollectionPage.dlc-story-items-not-part-of-100") }}</h2>
         <p class="mb-2 text-xs text-muted">
-          {{ tFormat("fullCollectionPage.grouped-into-7-dlc-packs-observed", 
+          {{ tFormat("fullCollectionPage.grouped-into-7-dlc-packs-observed",
             { observed: dlcTotals.observed, total: dlcTotals.total }) }}
+        </p>
+        <p class="mb-2 text-xs text-muted" data-testid="dlc-reference-verified">
+          {{ tFormat("fullCollectionPage.dlc-total-verified-by-reference", { total: DLC_REFERENCE.verifiedTotal }) }}
         </p>
         <ul class="space-y-1.5" data-testid="dlc-groups">
           <li

@@ -17,7 +17,12 @@ import {
   REASON_UNRESOLVED,
   type Catalog,
 } from "../src/data/catalog";
-import { optionalReferenceStatus } from "../src/data/optional-references";
+import {
+  DLC_REFERENCE,
+  optionalReferenceBasis,
+  optionalReferenceStatus,
+  optionalReferenceTotal,
+} from "../src/data/optional-references";
 
 describe("computeMissing（与 Rust 核心一致）", () => {
   it("对黄金夹具输出与 CLI missing 完全一致", () => {
@@ -83,12 +88,25 @@ describe("computeMissing（与 Rust 核心一致）", () => {
     expect(withOne.find((group) => group.label === "DLC01")?.observed).toBe(1);
   });
 
-  it("可选类别参考状态：只有保险箱有区域计数器", () => {
+  it("可选类别参考状态：区域计数器与 100% 参考存档两类依据", () => {
     expect(optionalReferenceStatus("strongboxes")).toBe("verified");
-    expect(optionalReferenceStatus("explorer_backpacks")).toBe("unknown");
-    expect(optionalReferenceStatus("archivist_maps")).toBe("unknown");
-    expect(optionalReferenceStatus("crypt_entrances")).toBe("unknown");
+    expect(optionalReferenceBasis("strongboxes")).toBe("region_counter");
+    expect(optionalReferenceTotal("strongboxes")).toBe(8);
+
+    const fromReferenceSaves: [string, number][] = [
+      ["explorer_backpacks", 15],
+      ["archivist_maps", 19],
+      ["crypt_entrances", 9],
+    ];
+    for (const [id, total] of fromReferenceSaves) {
+      expect(optionalReferenceStatus(id)).toBe("verified");
+      expect(optionalReferenceBasis(id)).toBe("reference_save");
+      expect(optionalReferenceTotal(id)).toBe(total);
+      expect(productionCatalog.categories.find((category) => category.id === id)?.count).toBe(total);
+    }
+
     expect(optionalReferenceStatus("gym_training")).toBe("not_applicable");
+    expect(DLC_REFERENCE.verifiedTotal).toBe(productionCatalog.totals.dlc);
   });
 
   it("P2-5 口径：_special 57 条与挑战古墓 12 名 / 8 ID", () => {
