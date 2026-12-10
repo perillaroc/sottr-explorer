@@ -467,7 +467,10 @@ impl BasemapDataset {
             ));
         }
         if let Some(sha) = &basemap.image_sha256 {
-            let ok = sha.len() == 64 && sha.bytes().all(|b| b.is_ascii_hexdigit() && !b.is_ascii_uppercase());
+            let ok = sha.len() == 64
+                && sha
+                    .bytes()
+                    .all(|b| b.is_ascii_hexdigit() && !b.is_ascii_uppercase());
             if !ok {
                 return Err(BasemapError::new(
                     CODE_BASEMAP_IMAGE_INVALID,
@@ -508,9 +511,7 @@ impl BasemapDataset {
         if m.as_slice() != expected {
             return Err(BasemapError::new(
                 CODE_BASEMAP_TRANSFORM_INVALID,
-                format!(
-                    "{key}: matrix {m:?} 与图片尺寸不一致，应为 {expected:?}"
-                ),
+                format!("{key}: matrix {m:?} 与图片尺寸不一致，应为 {expected:?}"),
             ));
         }
         if basemap.transform.kind != TransformKind::Affine {
@@ -551,11 +552,7 @@ impl BasemapDataset {
                 format!("{key}: {:?} 必须提供三个误差字段", basemap.status),
             ));
         }
-        if errors
-            .iter()
-            .flatten()
-            .any(|v| !v.is_finite() || *v < 0.0)
-        {
+        if errors.iter().flatten().any(|v| !v.is_finite() || *v < 0.0) {
             return Err(BasemapError::new(
                 CODE_BASEMAP_STATUS_INVALID,
                 format!("{key}: 误差字段必须是非负有限数"),

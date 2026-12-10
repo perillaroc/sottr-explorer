@@ -1524,7 +1524,10 @@ fn detail_window_payload_round_trips_and_rejects_invalid_payloads() {
         json!({"payload": payload}),
     )
     .expect("合法 payload 应被接受");
-    assert!(app.app.get_webview_window("detail").is_some(), "应创建 detail 窗口");
+    assert!(
+        app.app.get_webview_window("detail").is_some(),
+        "应创建 detail 窗口"
+    );
 
     let read = invoke(&app.webview, "read_detail_window_payload", json!({}))
         .expect("详情弹窗应能读取 payload");

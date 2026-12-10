@@ -72,7 +72,7 @@ describe.skipIf(!resultPath)("真实 Rust 输出 → 界面绑定（SX-016 / SX-
       expect(overview.get('[data-testid="overall-value"]').text()).toContain("不可用");
     }
     expect(overview.get('[data-testid="uncollected-value"]').text()).toContain(
-      `${store.planCounts.value.uncollected} 项`,
+      `${store.planMainCounts.value.uncollected} 项`,
     );
 
     // 区域页：区域清单来自图鉴，计数来自真实报告的物品表。

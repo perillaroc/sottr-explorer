@@ -444,9 +444,7 @@ pub fn plan(catalog: &Catalog, observed: &BTreeSet<String>) -> CollectionPlan {
                 let display_name = match official_name(item) {
                     Some(name) => name,
                     None => {
-                        let counter = fallback_counts
-                            .entry(item.unit.unwrap_or(0))
-                            .or_insert(0);
+                        let counter = fallback_counts.entry(item.unit.unwrap_or(0)).or_insert(0);
                         *counter += 1;
                         fallback_name(&category_id, &region_name, unit.as_ref(), *counter, id)
                     }

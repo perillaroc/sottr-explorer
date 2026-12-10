@@ -153,7 +153,11 @@ fn campaign_pipeline_produces_full_report_with_whole_group_check() {
         .iter()
         .filter(|location| location.mapping_kind == MappingKind::ExactGuideItem)
         .collect();
-    assert_eq!(exact_locations.len(), 387, "逐条攻略映射（352 必收 + 35 DLC）");
+    assert_eq!(
+        exact_locations.len(),
+        387,
+        "逐条攻略映射（352 必收 + 35 DLC）"
+    );
     for location in &report.locations {
         assert!(location.coordinates.is_none());
         if location.mapping_kind == MappingKind::ExactGuideItem {

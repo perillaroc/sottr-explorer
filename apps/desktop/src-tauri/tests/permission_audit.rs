@@ -59,14 +59,17 @@ fn read(relative: &str) -> String {
 }
 
 fn expected_permission_identifiers() -> BTreeSet<String> {
-    EXPECTED_COMMANDS.iter().map(|command| permission_identifier(command)).collect()
+    EXPECTED_COMMANDS
+        .iter()
+        .map(|command| permission_identifier(command))
+        .collect()
 }
 
 /// 读取 capability 的窗口目标与权限列表。
 fn capability(relative: &str) -> (Vec<String>, Vec<String>) {
     let text = read(relative);
-    let value: serde_json::Value =
-        serde_json::from_str(&text).unwrap_or_else(|error| panic!("{relative} 必须是合法 JSON：{error}"));
+    let value: serde_json::Value = serde_json::from_str(&text)
+        .unwrap_or_else(|error| panic!("{relative} 必须是合法 JSON：{error}"));
     let windows = value["windows"]
         .as_array()
         .unwrap_or_else(|| panic!("{relative} 必须有 windows 数组"))
@@ -85,7 +88,11 @@ fn capability(relative: &str) -> (Vec<String>, Vec<String>) {
 #[test]
 fn main_capability_grants_app_commands_except_detail_read() {
     let (windows, permissions) = capability("capabilities/default.json");
-    assert_eq!(windows, vec!["main".to_string()], "主 capability 只允许主窗口使用");
+    assert_eq!(
+        windows,
+        vec!["main".to_string()],
+        "主 capability 只允许主窗口使用"
+    );
 
     let expected: Vec<String> = MAIN_CORE_PERMISSIONS
         .iter()
@@ -97,7 +104,10 @@ fn main_capability_grants_app_commands_except_detail_read() {
                 .map(|command| permission_identifier(command)),
         )
         .collect();
-    assert_eq!(permissions, expected, "主窗口权限清单必须与审查清单逐项一致");
+    assert_eq!(
+        permissions, expected,
+        "主窗口权限清单必须与审查清单逐项一致"
+    );
     assert!(
         !permissions.contains(&permission_identifier("read_detail_window_payload")),
         "主窗口不授予读取详情 payload 的权限（只有弹窗读取）"
@@ -117,7 +127,8 @@ fn main_capability_grants_app_commands_except_detail_read() {
 #[test]
 fn detail_capability_is_minimal_and_targets_detail_window_only() {
     let text = read("capabilities/detail.json");
-    let value: serde_json::Value = serde_json::from_str(&text).expect("detail capability 必须是合法 JSON");
+    let value: serde_json::Value =
+        serde_json::from_str(&text).expect("detail capability 必须是合法 JSON");
     assert_eq!(
         value["windows"],
         serde_json::json!(["detail"]),
@@ -127,7 +138,10 @@ fn detail_capability_is_minimal_and_targets_detail_window_only() {
     assert_eq!(windows, vec!["detail".to_string()]);
     assert_eq!(
         permissions,
-        DETAIL_CAPABILITY_PERMISSIONS.iter().map(|s| s.to_string()).collect::<Vec<_>>(),
+        DETAIL_CAPABILITY_PERMISSIONS
+            .iter()
+            .map(|s| s.to_string())
+            .collect::<Vec<_>>(),
         "详情弹窗只授予读取 payload、外链与关闭自身窗口所需权限"
     );
     assert!(
@@ -164,7 +178,10 @@ fn neither_capability_grants_plugin_permissions_or_remote_access() {
                 "{relative} 不得获得 {forbidden} 权限（外部链接、原生选择器与文件读取由 Rust 命令内部校验）"
             );
         }
-        assert!(value.get("remote").is_none(), "{relative} 不得为远程来源开放 capability");
+        assert!(
+            value.get("remote").is_none(),
+            "{relative} 不得为远程来源开放 capability"
+        );
     }
 }
 

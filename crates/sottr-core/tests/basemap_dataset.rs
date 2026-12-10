@@ -62,11 +62,7 @@ fn every_real_transform_is_identity_scaled() {
             vec![width, 0.0, 0.0, 0.0, height, 0.0],
             "{key}"
         );
-        assert_eq!(
-            basemap.to_pixel(0.0, 0.0),
-            Some((0.0, 0.0)),
-            "{key} 西北角"
-        );
+        assert_eq!(basemap.to_pixel(0.0, 0.0), Some((0.0, 0.0)), "{key} 西北角");
         assert_eq!(
             basemap.to_pixel(1.0, 1.0),
             Some((width, height)),
@@ -107,7 +103,10 @@ fn only_measured_units_are_calibrated() {
 #[test]
 fn contract_fixtures_load_in_rust_loader() {
     // schema 与加载器是两层独立校验；合法夹具必须同时通过两层。
-    for (name, json) in [("basemap.valid", FIXTURE_VALID), ("basemap.minimal", FIXTURE_MINIMAL)] {
+    for (name, json) in [
+        ("basemap.valid", FIXTURE_VALID),
+        ("basemap.minimal", FIXTURE_MINIMAL),
+    ] {
         BasemapDataset::from_json(json.as_bytes(), &MetadataLimits::default())
             .unwrap_or_else(|error| panic!("{name} 应通过 Rust 加载器：{error}"));
     }
@@ -192,7 +191,10 @@ fn rejects_matrix_size_mismatch() {
 #[test]
 fn rejects_analytic_with_y_up() {
     expect_code(
-        &SYNTHETIC.replace(r#""coordinate_y_axis": "down""#, r#""coordinate_y_axis": "up""#),
+        &SYNTHETIC.replace(
+            r#""coordinate_y_axis": "down""#,
+            r#""coordinate_y_axis": "up""#,
+        ),
         CODE_BASEMAP_TRANSFORM_INVALID,
     );
 }
@@ -237,7 +239,10 @@ fn rejects_calibrated_below_threshold() {
     // 1024² 对角线 ≈ 1448px，0.5% ≈ 7.24px；中位 100px 显然不够。
     let json = SYNTHETIC
         .replace(r#""status": "unverified""#, r#""status": "calibrated""#)
-        .replace(r#""median_error_px": null,"#, r#""median_error_px": 100.0,"#)
+        .replace(
+            r#""median_error_px": null,"#,
+            r#""median_error_px": 100.0,"#,
+        )
         .replace(r#""p95_error_px": null,"#, r#""p95_error_px": 101.0,"#)
         .replace(r#""max_error_px": null,"#, r#""max_error_px": 102.0,"#);
     expect_code(&json, CODE_BASEMAP_PRECISION_INSUFFICIENT);
@@ -273,7 +278,10 @@ fn rejects_bundled_without_sha256() {
 #[test]
 fn rejects_unknown_field() {
     expect_code(
-        &SYNTHETIC.replace(r#""review": { "state": "draft" }"#, r#""review": { "state": "draft" }, "extra": 1"#),
+        &SYNTHETIC.replace(
+            r#""review": { "state": "draft" }"#,
+            r#""review": { "state": "draft" }, "extra": 1"#,
+        ),
         CODE_BASEMAP_JSON_INVALID,
     );
 }
@@ -281,7 +289,10 @@ fn rejects_unknown_field() {
 #[test]
 fn rejects_bad_schema_version() {
     expect_code(
-        &SYNTHETIC.replace(r#""schema_version": "1.0.0""#, r#""schema_version": "2.0.0""#),
+        &SYNTHETIC.replace(
+            r#""schema_version": "1.0.0""#,
+            r#""schema_version": "2.0.0""#,
+        ),
         CODE_BASEMAP_VERSION_INVALID,
     );
 }
@@ -292,7 +303,6 @@ fn rejects_oversized_input() {
         max_file_bytes: 16,
         ..MetadataLimits::default()
     };
-    let error = BasemapDataset::from_json(SYNTHETIC.as_bytes(), &limits)
-        .expect_err("超限应被拒绝");
+    let error = BasemapDataset::from_json(SYNTHETIC.as_bytes(), &limits).expect_err("超限应被拒绝");
     assert_eq!(error.code(), CODE_BASEMAP_LIMIT);
 }

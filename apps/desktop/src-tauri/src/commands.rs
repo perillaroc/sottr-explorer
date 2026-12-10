@@ -1149,7 +1149,10 @@ pub async fn export_share_report(
     }
     let stored = state.with_session(|session| session.snapshot(&snapshot_id))?;
     if stored.input_ref != input_ref {
-        return Err(CommandError::snapshot_mismatch(&stored.input_ref, &input_ref));
+        return Err(CommandError::snapshot_mismatch(
+            &stored.input_ref,
+            &input_ref,
+        ));
     }
 
     let findings = scan_private_material(&html);
@@ -1321,10 +1324,13 @@ pub fn validate_detail_payload(payload: &str) -> Result<(), CommandError> {
             payload.len()
         )));
     }
-    let value: serde_json::Value = serde_json::from_str(payload)
-        .map_err(|error| CommandError::invalid_params(format!("详情 payload 不是合法 JSON：{error}")))?;
+    let value: serde_json::Value = serde_json::from_str(payload).map_err(|error| {
+        CommandError::invalid_params(format!("详情 payload 不是合法 JSON：{error}"))
+    })?;
     if !value.is_object() {
-        return Err(CommandError::invalid_params("详情 payload 必须是 JSON 对象"));
+        return Err(CommandError::invalid_params(
+            "详情 payload 必须是 JSON 对象",
+        ));
     }
     Ok(())
 }
@@ -1510,10 +1516,7 @@ mod tests {
             validate_detail_payload("{ 不是 JSON").unwrap_err().code,
             CODE_INVALID_PARAMS
         );
-        let oversized = format!(
-            "{{\"data\":\"{}\"}}",
-            "x".repeat(MAX_DETAIL_PAYLOAD_BYTES)
-        );
+        let oversized = format!("{{\"data\":\"{}\"}}", "x".repeat(MAX_DETAIL_PAYLOAD_BYTES));
         assert_eq!(
             validate_detail_payload(&oversized).unwrap_err().code,
             CODE_INVALID_PARAMS,
