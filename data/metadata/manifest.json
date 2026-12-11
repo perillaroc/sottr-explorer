@@ -1,5 +1,5 @@
 {
-  "metadata_version": "0.2.0",
+  "metadata_version": "0.2.1",
   "converter": "data/metadata/build_metadata.py",
   "source_inputs": [
     {
@@ -26,17 +26,17 @@
   "files": [
     {
       "file_id": "collectibles.json",
-      "sha256": "b98fa26d5dd41f4eac03eb3f3bb1b12de03e21b88abd1dbb3b85c00ec6ee966c",
+      "sha256": "226e78c3111b516c43a62d1a7044b3e59acf14f8e36d487efb52f393154539ca",
       "bytes": 736294
     },
     {
       "file_id": "region_counters.json",
-      "sha256": "6a1f1964495142864da1f88e7d3faf246ce60fdecfa567dd1ed5ddc10dbbcbe0",
+      "sha256": "86bf362723ac4555fb925be92ce15bf9a152aa90b79724d7facb9969c31b94c4",
       "bytes": 43626
     },
     {
       "file_id": "reference_sets.json",
-      "sha256": "5fe3341cf7d539d18ad9c6a84472614a8d6de2cef0cbad142cebfcaccb522aa2",
+      "sha256": "c2f7dc9faf8c1ff417260881d522d90a703bb66e1454aa588a9356dc2fe789aa",
       "bytes": 68423
     }
   ]

@@ -107,7 +107,7 @@ fn bytes_of(value: &serde_json::Value) -> Vec<u8> {
 #[test]
 fn real_bundle_loads_and_records_content_hashes() {
     let bundle = real_bundle();
-    assert_eq!(bundle.metadata_version(), Some("0.2.0"));
+    assert_eq!(bundle.metadata_version(), Some("0.2.1"));
     assert_eq!(bundle.namespace(), Some("sottr"));
     assert_eq!(bundle.files().len(), 3);
 

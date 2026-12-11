@@ -85,7 +85,7 @@ fn campaign_pipeline_produces_full_report_with_whole_group_check() {
 
     assert_eq!(report.parser_profile_id, PARSER_PROFILE_ID);
     assert_eq!(report.tool_version, env!("CARGO_PKG_VERSION"));
-    assert_eq!(report.metadata_version.as_deref(), Some("0.2.0"));
+    assert_eq!(report.metadata_version.as_deref(), Some("0.2.1"));
     assert_eq!(report.reference_set_version.as_deref(), Some("1.0.0"));
     assert_eq!(report.input_digest.compressed_sha256.len(), 64);
     assert_eq!(report.input_digest.expanded_bytes, Some(4_194_304));

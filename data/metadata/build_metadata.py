@@ -39,7 +39,7 @@ ROOT = Path(__file__).resolve().parents[2]
 DATA_DIR = ROOT / "data" / "metadata"
 RESEARCH_DIR = ROOT / "research" / "save-inspector" / "data"
 
-METADATA_VERSION = "0.2.0"
+METADATA_VERSION = "0.2.1"
 SCHEMA_VERSION = "1.0.0"
 NAMESPACE = "sottr"
 REVIEW_DATE = "2026-10-14"
