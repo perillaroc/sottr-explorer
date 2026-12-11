@@ -10,11 +10,13 @@
    - 正文 / 辅助文字 / 强调文字在 canvas、surface、raised 上均 ≥4.5:1；
    - 主按钮文字在 accent 与 accent-hover 上均 ≥4.5:1；
    - 旧金文字在 gold-bg 上 ≥4.5:1；
-   - 类别色在 canvas、surface、raised、accent-bg 上均 ≥4.5:1（逐色按需微调明度，
-     色相与饱和度保持不变，不整体重排色环）。 */
+   - 类别色在 canvas、surface、raised、accent-bg 上均 ≥4.5:1；深色主题降低饱和度，
+     保留类别间的可分辨性，避免荧光感。 */
 
 :root,
 [data-theme="light"] {
+  color-scheme: light;
+
   /* 表面与文字 */
   --canvas: #f4f6f4;
   --surface: #ffffff;
@@ -83,58 +85,60 @@
 }
 
 [data-theme="dark"] {
-  /* 表面与文字 */
-  --canvas: #101918;
-  --surface: #182522;
-  --raised: #23322d;
-  --text: #e2ebe4;
-  --muted: #a8bbb1;
-  --border: #3a5147;
+  color-scheme: dark;
 
-  /* 主操作：深色主题使用浅青玉填充 + 深色文字 */
-  --accent: #c5ded8;
-  --accent-hover: #d1e8e1;
-  --accent-strong: #9cd6cd;
-  --accent-contrast: #103e40;
-  --accent-bg: #203e38;
+  /* 表面与文字：中性石墨层级，正文略带暖白 */
+  --canvas: #151719;
+  --surface: #1d2023;
+  --raised: #282c30;
+  --text: #e8e6df;
+  --muted: #a6adb3;
+  --border: #3b4248;
 
-  /* 旧金 */
-  --gold: #d1b477;
-  --gold-fill: #d1b477;
-  --gold-bg: #373021;
+  /* 主操作：低饱和灰蓝填充 + 深色文字 */
+  --accent: #a6c4d8;
+  --accent-hover: #b9d1e0;
+  --accent-strong: #a6cbe0;
+  --accent-contrast: #152a38;
+  --accent-bg: #263b4a;
+
+  /* 旧金：只用于必收进度、100% 目标与关键测绘标记 */
+  --gold: #cdb27a;
+  --gold-fill: #cdb27a;
+  --gold-bg: #373126;
 
   /* 状态色 */
-  --info: #8bc4ff;
-  --caution: #f3c873;
-  --danger: #ff9b95;
-  --danger-hover: #ffb0ab;
+  --info: #96bdef;
+  --caution: #e7bf74;
+  --danger: #f19b96;
+  --danger-hover: #f4b0aa;
   --danger-contrast: #2b1210;
-  --success: #85d6ab;
-  --focus: #9accff;
-  --info-bg: #1b2b3a;
-  --caution-bg: #352d1c;
-  --danger-bg: #3a2220;
-  --success-bg: #1c3128;
+  --success: #8fcba9;
+  --focus: #a9c9ff;
+  --info-bg: #222f3d;
+  --caution-bg: #383124;
+  --danger-bg: #3a2727;
+  --success-bg: #20332c;
 
   /* 浮层与地图工作面 */
   --overlay: rgba(0, 0, 0, 0.55);
   --shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
-  --map-stage: #0c1413;
+  --map-stage: #111417;
 
-  /* 类别色：同一组色相，明度取「在深色主题最不利背景 raised #23322d /
-     accent-bg #203e38 上仍 ≥4.5:1」的最低必要调整值。 */
-  --cat-archivist_maps: #da907e;
-  --cat-artifacts: #c69d3a;
-  --cat-challenge_tombs: #99b234;
-  --cat-croft_manor_extra: #5cb735;
-  --cat-crypt_entrances: #36ba50;
-  --cat-crypt_treasures: #35b68f;
-  --cat-explorer_backpacks: #45afc9;
-  --cat-gym_training: #89a2dd;
-  --cat-monoliths: #a799e1;
-  --cat-strongboxes: #c68dde;
-  --cat-survival_caches: #dc86cb;
-  --cat-test_items: #dd8ba3;
+  /* 类别色：保留类别间的可分辨性并降低饱和度；在 canvas / surface /
+     raised / accent-bg 上均保持 ≥4.5:1。 */
+  --cat-archivist_maps: #d49a89;
+  --cat-artifacts: #c5a65f;
+  --cat-challenge_tombs: #aab06c;
+  --cat-croft_manor_extra: #8fb47a;
+  --cat-crypt_entrances: #6fb889;
+  --cat-crypt_treasures: #70b3a3;
+  --cat-explorer_backpacks: #77afc0;
+  --cat-gym_training: #93a6d0;
+  --cat-monoliths: #b0a2d2;
+  --cat-strongboxes: #c39acf;
+  --cat-survival_caches: #ce94bc;
+  --cat-test_items: #d295a5;
 }
 
 @theme inline {
